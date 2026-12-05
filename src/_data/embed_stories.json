@@ -20,7 +20,7 @@
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_vs_2023": {
-      "text": "Compliance dipped to 79% in 2025, down from 85% in 2023, now that the policy also covers preprints. Preprints rose by 58% over the same two years, and spending on publishing fees (APCs) fell by more than half.",
+      "text": "The foundation is getting more research out for less. Now that the policy also covers preprints, compliance was 79% in 2025, down from 85% in 2023 under the older policy. Preprints rose by 58%, and spending on publishing fees (APCs) fell by more than half.",
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_vs_2015": {
@@ -28,11 +28,11 @@
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_ytd_vs_2024": {
-      "text": "So far in 2026, compliance sits at 80%, similar to 2025 but still below 2024’s 84%, from before the policy covered preprints. Preprints have already passed 2024’s full-year total nearly three times over, and the year isn’t over yet, so publication and APC totals will keep rising.",
+      "text": "The foundation is getting more research out for less. Now that the policy also covers preprints, compliance was 80% so far in 2026, down from 84% in 2024 under the older policy. Preprints have nearly tripled, and spending on publishing fees (APCs) has fallen by 96%.",
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_ytd_vs_2023": {
-      "text": "So far in 2026, compliance sits at 80%, against 85% in 2023, from before the policy covered preprints. Preprints have already passed 2023’s full-year total, and the year isn’t over yet, so publication and APC totals will keep rising.",
+      "text": "The foundation is getting more research out for less. Now that the policy also covers preprints, compliance was 80% so far in 2026, down from 85% in 2023 under the older policy. Preprints more than doubled, and spending on publishing fees (APCs) fell by 96%.",
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_ytd_vs_2016": {
@@ -54,7 +54,7 @@
   },
   "trend": {
     "compliance_monthly_vs_2024": "The gap to 2024 is closing. In January, 2026 was 15 points behind; by November that was down to about 5. It's happening even though APC spend has collapsed to $208K so far this year, from $5.2M across all of 2024, and preprints have already passed 2024's full-year total.",
-    "compliance_monthly_vs_2023": "The gap to 2023 is closing. In January, 2026 was 15 points behind; by November that was down to about 6. It's happening even though APC spend has fallen to $208K so far this year, from $5.3M across all of 2023, and preprints have already passed 2023's full-year total.",
+    "compliance_monthly_vs_2023": "The gap to 2023 is closing. In January, 2026 was 15 points behind; by November that was down to about 6. It's happening even though APC spend has collapsed to $208K so far this year, from $5.3M across all of 2023, and preprints have already passed 2023's full-year total.",
     "compliance_monthly_vs_2016": "2026 has led 2016 all year, and the lead has grown: about 9 points ahead in January (67% vs 58%), widening to about 17 points by November (79% vs 62%). A decade ago preprints barely existed (36 for the whole year); so far in 2026 there have already been 2,473.",
     "compliance_trend": "Compliance is holding steady against every pre-policy year. So far in 2026, 80% of Gates-funded publications comply, in line with 2025's 79% (both measured under the new policy that also covers preprints), and close to 2022–2024's 84–85% under the older policy. The year isn't over yet, so this point will keep moving.",
     "free_vs_paid": "The new policy has flipped how Gates-funded research is shared. In its first year, preprints overtook publishing fees: the share of journal articles with a fee (APC) on record more than halved, while the share with a preprint kept rising.",

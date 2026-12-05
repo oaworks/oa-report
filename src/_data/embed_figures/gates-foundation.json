@@ -1181,6 +1181,13 @@
           ]
         }
       ],
+      "hero": {
+        "format": "percent",
+        "label": "Policy compliance so far in 2026",
+        "current": { "numerator": 3499, "denominator": 4408 },
+        "previous": { "numerator": 3539, "denominator": 4210 },
+        "info": "2026 is a partial year (1 Jan – 3 Dec), compared against the same share for all of 2024, the last year before the policy covered preprints."
+      },
       "caption": "Cumulative policy compliance, 2026 so far vs 2024, month by month",
       "rows": [
         { "format": "currency", "label": "Spent on APCs", "better": "down",
@@ -1235,6 +1242,13 @@
           ]
         }
       ],
+      "hero": {
+        "format": "percent",
+        "label": "Policy compliance so far in 2026",
+        "current": { "numerator": 3499, "denominator": 4408 },
+        "previous": { "numerator": 1532, "denominator": 2468 },
+        "info": "2026 is a partial year (1 Jan – 3 Dec), compared against the same share for all of 2016, a decade before the current, broader policy."
+      },
       "caption": "Cumulative policy compliance, 2026 so far vs 2016, month by month",
       "rows": [
         { "format": "currency", "label": "Spent on APCs", "better": "down",
@@ -1289,6 +1303,13 @@
           ]
         }
       ],
+      "hero": {
+        "format": "percent",
+        "label": "Policy compliance so far in 2026",
+        "current": { "numerator": 3499, "denominator": 4408 },
+        "previous": { "numerator": 3511, "denominator": 4136 },
+        "info": "2026 is a partial year (1 Jan – 3 Dec), compared against the same share for all of 2023, before the policy covered preprints."
+      },
       "caption": "Cumulative policy compliance, 2026 so far vs 2023, month by month",
       "rows": [
         { "format": "currency", "label": "Spent on APCs", "better": "down",
