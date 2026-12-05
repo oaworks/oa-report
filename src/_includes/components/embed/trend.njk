@@ -15,16 +15,19 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
 {% set titleId = "embed_title_" ~ params.id %}
 {% set periodLabel = trend.period | dateRange %}
 {% set comparedWith = (trend.period | comparedWith(trend.comparison_period)) if trend.comparison_period else trend.compared_with %}
+{# The header gets the richer "vs X, before policy change" note (matching embed/headline); other uses of comparedWith (hero/figures/rows captions) stay bare #}
+{% set headerNote = comparedWith ~ ((", " ~ trend.comparison_note) if trend.comparison_note else "") %}
 {% set styles = {
   accent: { stroke: "stroke-(--embed-accent)", fill: "fill-(--embed-accent)" },
   muted:  { stroke: "stroke-neutral-500", fill: "fill-neutral-500" },
   expected: { stroke: "stroke-neutral-600", dash: "2 3", noDots: true }
 } %}
 
-{# Chart geometry in viewBox units; the y-axis starts at 0 so changes aren’t exaggerated #}
+{# Chart geometry in viewBox units; the y-axis is zoomed to the data’s own range (rounded to a clean step) rather than always starting at 0, so close-together lines aren’t lost in empty space #}
 {% set multi = trend.lines.length > 1 %}
 {% set W = 352 %}{% set H = 96 %}{% set padL = 6 %}{% set padR = 72 if multi else 6 %}{% set padTop = 20 %}{% set padBottom = 6 %}
 {% set top = 0 %}
+{% set bottom = null %}
 {% set lines = [] %}
 {% set ends = [] %}
 {% set allPts = [] %}
@@ -35,6 +38,7 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
     {% if p %}
       {% set v = p.value if p.value is defined else (((p.numerator / p.denominator) * 100) if trend.format == "percent" else p.numerator) %}
       {% if v > top %}{% set top = v %}{% endif %}
+      {% if bottom === null or v < bottom %}{% set bottom = v %}{% endif %}
     {% else %}
       {% set v = null %}
     {% endif %}
@@ -44,31 +48,21 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
 {% endfor %}
 {% set magnitude = 10 if trend.format == "percent" else 500 %}
 {% set yMax = (top / magnitude) | round(0, "ceil") * magnitude %}
+{% set yMin = (bottom / magnitude) | round(0, "floor") * magnitude %}
+{% if yMin >= yMax %}{% set yMin = 0 %}{% endif %}
+{% set yRange = yMax - yMin %}
 {% set step = (W - padL - padR) / (trend.categories.length - 1) %}
 
 <article
   aria-labelledby="{{ titleId }}"
   class="embed-root flex w-full max-w-sm flex-col rounded-sm border border-t-4 border-neutral-200 border-t-(--embed-accent) bg-white p-4 font-sans text-base leading-normal tracking-normal text-neutral-900"
   {% if accent %}style="--embed-accent: {{ accent }};"{% endif %}>
-  {{ component("embed/header", { id: titleId, org: params.org.name, period: periodLabel, note: comparedWith if trend.comparison_period, level: params.headingLevel }) }}
+  {{ component("embed/header", { id: titleId, org: params.org.name, period: periodLabel, note: headerNote if trend.comparison_period, level: params.headingLevel }) }}
 
+  {# The hero is the card’s own headline figure, so it stays up top with the header, same as embed/headline; only the smaller supporting figures/rows sit below the chart #}
   {% if trend.hero %}
     <dl class="mt-5">
       {{ component("embed/change-figure", { figure: trend.hero, comparedWith: comparedWith, id: params.id ~ "_hero" }) }}
-    </dl>
-  {% endif %}
-  {% if trend.figures %}
-    <dl class="mt-5 grid grid-cols-2 gap-6">
-      {% for f in trend.figures %}
-        {{ component("embed/change-figure", { figure: f, comparedWith: comparedWith, id: params.id ~ "_" ~ loop.index0 }) }}
-      {% endfor %}
-    </dl>
-  {% endif %}
-  {% if trend.rows %}
-    <dl class="mt-5 space-y-2">
-      {% for f in trend.rows %}
-        {{ component("embed/change-figure", { figure: f, comparedWith: comparedWith, compact: true, id: params.id ~ "_row_" ~ loop.index0 }) }}
-      {% endfor %}
     </dl>
   {% endif %}
 
@@ -93,7 +87,7 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
           {% set pts = [] %}
           {# Gaps (null points) are skipped, e.g. a projection that only starts in 2024 #}
           {% for v in l.vals %}{% if v !== null %}
-            {% set pts = (pts.push({ x: (padL + loop.index0 * step) | round(1), y: (padTop + (1 - v / yMax) * (H - padTop - padBottom)) | round(1), partial: l.line.points[loop.index0].partial }), pts) %}
+            {% set pts = (pts.push({ x: (padL + loop.index0 * step) | round(1), y: (padTop + (1 - (v - yMin) / yRange) * (H - padTop - padBottom)) | round(1), partial: l.line.points[loop.index0].partial }), pts) %}
           {% endif %}{% endfor %}
           {% set solid = [] %}
           {% for pt in pts %}{% if not pt.partial %}{% set solid = (solid.push(pt.x ~ "," ~ pt.y), solid) %}{% endif %}{% endfor %}
@@ -108,9 +102,9 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
             {% endif %}
           {% endfor %}
           {% set lastPt = pts[pts.length - 1] %}
-          {# A partial last point (e.g. 2026 so far) shows its value under the line’s name; the axis already says “so far” #}
+          {# Every line’s end shows its value under the name, so close lines are still readable without hovering; a partial point also reads “so far” from the x-axis tick #}
           {% set lastVal = l.vals[l.vals.length - 1] %}
-          {% set soFar = (((lastVal | round) ~ "%") if trend.format == "percent" else (lastVal | number)) if lastPt.partial %}
+          {% set soFar = ((lastVal | round) ~ "%") if trend.format == "percent" else (lastVal | number) %}
           {% set ends = (ends.push({ label: l.line.end_label or l.line.label, x: lastPt.x, y: lastPt.y, i: l.vals.length - 1, li: loop.index0, info: l.line.info, name: l.line.label, soFar: soFar }), ends) %}
           {% set allPts = (allPts.push(pts), allPts) %}
         {% endfor %}
@@ -122,8 +116,16 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
         {% for e in ends %}
           {# A line that stops early is labelled on the side away from the longer line, so they don’t overlap #}
           {% set otherLine = lines[1 - e.li] if lines.length == 2 %}
-          {% set otherY = (padTop + (1 - otherLine.vals[e.i] / yMax) * (H - padTop - padBottom)) if otherLine and otherLine.vals[e.i] !== null and otherLine.vals[e.i] is defined %}
-          {% if e.x >= lastX %}
+          {% set otherY = (padTop + (1 - (otherLine.vals[e.i] - yMin) / yRange) * (H - padTop - padBottom)) if otherLine and otherLine.vals[e.i] !== null and otherLine.vals[e.i] is defined %}
+          {# Two lines ending together (e.g. 2026 so far vs a full comparison year) would stack identical centred labels when their values are close, so pin one above and one below its own point instead of centring both on it #}
+          {% set otherAlsoEndsHere = otherLine and (otherLine.vals.length - 1) == e.i %}
+          {% if e.x >= lastX and otherAlsoEndsHere and otherY is defined %}
+            {% if otherY < e.y or (otherY == e.y and e.li == 0) %}
+              {% set placement = "pl-1.5 pt-1" %}
+            {% else %}
+              {% set placement = "pl-1.5 -translate-y-full pb-1" %}
+            {% endif %}
+          {% elif e.x >= lastX %}
             {% set placement = "-translate-y-1/2 pl-1.5" %}
           {% elif otherY and otherY < e.y %}
             {% set placement = "pl-1.5 pt-0.5" %}
@@ -165,6 +167,21 @@ asOf is the default data date; a "retrieved" date on the trend itself overrides 
       {% endfor %}
     </div>
   </div>
+
+  {% if trend.figures %}
+    <dl class="mt-5 grid grid-cols-2 gap-6">
+      {% for f in trend.figures %}
+        {{ component("embed/change-figure", { figure: f, comparedWith: comparedWith, id: params.id ~ "_" ~ loop.index0 }) }}
+      {% endfor %}
+    </dl>
+  {% endif %}
+  {% if trend.rows %}
+    <dl class="mt-5 space-y-2">
+      {% for f in trend.rows %}
+        {{ component("embed/change-figure", { figure: f, comparedWith: comparedWith, compact: true, id: params.id ~ "_row_" ~ loop.index0 }) }}
+      {% endfor %}
+    </dl>
+  {% endif %}
 
   <table class="sr-only">
     <caption>{{ trend.caption }}</caption>

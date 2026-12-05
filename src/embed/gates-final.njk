@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+permalink: "embed/gates-final/"
+eleventyExcludeFromCollections: true
+---
+{#- GH#4005: live-queried compliance Headline embeds for Gates, pre- vs
+    post-policy (policy effective 1 Jan 2025), for review before picking
+    which combination(s) to ship. Uses the real /embed.js <script> snippet
+    (short form) so this page previews exactly what Gates would get, not a
+    server-rendered stand-in. -#}
+
+{% macro row(type, metric, story) %}
+  {% set storyText = story.text if story.text else story %}
+  <div class="grid w-full grid-cols-1 items-start gap-6 py-10 first:pt-0 last:pb-0 md:grid-cols-2 md:gap-10">
+    <div class="flex"><script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="{{ type }}" data-oareport-metric="{{ metric }}" async></script></div>
+    <div class="max-w-prose">
+      <h4 class="mb-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">Story</h4>
+      {% if storyText %}<p class="text-sm text-neutral-900">{{ storyText }}</p>{% else %}<p class="text-sm italic text-neutral-500">...</p>{% endif %}
+    </div>
+  </div>
+{% endmacro %}
+
+<main class="px-4 py-6 md:px-8 md:py-10 max-w-5xl mx-auto">
+  <h1 class="text-xl md:text-3xl font-serif mb-2">Gates Foundation: policy compliance, live-queried 3 Dec 2026</h1>
+  <p class="mb-10 max-w-prose text-sm text-neutral-700">
+    Post-policy (2025 full year, and 2026 year to date) compared against each pre-policy year. The 2026 cards deliberately show a partial-year date range in the header ("1 Jan – 3 Dec 2026") so it's clear the year isn't finished. Their per-figure info icons explain which totals are still rising. All stories below are for external audiences, such as grantees and other funders visiting the foundation's Open Access policy page.
+  </p>
+
+  {% set groups = [
+    { title: "2025 vs 2024", items: [{ type: "headline", metric: "compliance_vs_2024" }] },
+    { title: "2025 vs 2023", items: [{ type: "headline", metric: "compliance_vs_2023" }] },
+    { title: "2025 vs 2015", items: [{ type: "headline", metric: "compliance_vs_2015" }] },
+    { title: "2026 so far vs 2024", items: [{ type: "headline", metric: "compliance_ytd_vs_2024" }, { type: "trend", metric: "compliance_monthly_vs_2024" }] },
+    { title: "2026 so far vs 2023", items: [{ type: "headline", metric: "compliance_ytd_vs_2023" }, { type: "trend", metric: "compliance_monthly_vs_2023" }] },
+    { title: "2026 so far vs 2016", items: [{ type: "headline", metric: "compliance_ytd_vs_2016" }, { type: "trend", metric: "compliance_monthly_vs_2016" }] },
+    { title: "All years, 2022–2026", items: [{ type: "trend", metric: "compliance_trend" }] }
+  ] %}
+
+  {% for group in groups %}
+    <section class="mb-10">
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-900">{{ group.title }}</h2>
+      <div class="flex flex-col divide-y divide-neutral-200 rounded-sm bg-neutral-100 p-10">
+        {% for item in group.items %}
+          {{ row(item.type, item.metric, embed_stories[item.type][item.metric]) }}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</main>

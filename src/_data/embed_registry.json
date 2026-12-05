@@ -16,6 +16,56 @@
   },
   {
     "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_vs_2024"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_vs_2023"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_vs_2015"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_ytd_vs_2024"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_ytd_vs_2023"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "headline",
+    "metric": "compliance_ytd_vs_2016"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "trend",
+    "metric": "compliance_monthly_vs_2024"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "trend",
+    "metric": "compliance_monthly_vs_2023"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "trend",
+    "metric": "compliance_monthly_vs_2016"
+  },
+  {
+    "org": "gates-foundation",
+    "type": "trend",
+    "metric": "compliance_trend"
+  },
+  {
+    "org": "gates-foundation",
     "type": "trend",
     "metric": "preprint_share_percent"
   },

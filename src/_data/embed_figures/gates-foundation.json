@@ -354,6 +354,414 @@
       ],
       "source": "Counted on 4 Nov 2026. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
     },
+    "compliance_vs_2024": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-03",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3717,
+          "denominator": 4706
+        },
+        "previous": {
+          "numerator": 3539,
+          "denominator": 4210
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4706
+          },
+          "previous": {
+            "numerator": 4526
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 1931
+          },
+          "previous": {
+            "numerator": 832
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 2358987
+          },
+          "previous": {
+            "numerator": 5178260
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
+        }
+      ],
+      "source": "Live-queried 3 Dec 2026. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
+    },
+    "compliance_vs_2015": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2015-01-01",
+        "end": "2015-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-04",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3717,
+          "denominator": 4706
+        },
+        "previous": {
+          "numerator": 1005,
+          "denominator": 2084
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4706
+          },
+          "previous": {
+            "numerator": 2089
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 1931
+          },
+          "previous": {
+            "numerator": 19
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date. Preprinting was barely used a decade ago."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 2358987
+          },
+          "previous": {
+            "numerator": 9728
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
+        }
+      ],
+      "source": "Live-queried 4 Dec 2026. From 2025 the policy also covers preprints, so 2015 compliance was measured under the old policy, on far fewer publications overall."
+    },
+    "compliance_vs_2023": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2023-01-01",
+        "end": "2023-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-03",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3717,
+          "denominator": 4706
+        },
+        "previous": {
+          "numerator": 3511,
+          "denominator": 4136
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4706
+          },
+          "previous": {
+            "numerator": 4398
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 1931
+          },
+          "previous": {
+            "numerator": 1219
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 2358987
+          },
+          "previous": {
+            "numerator": 5286607
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
+        }
+      ],
+      "source": "Live-queried 3 Dec 2026. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
+    },
+    "compliance_ytd_vs_2024": {
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-03"
+      },
+      "comparison_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-03",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3467,
+          "denominator": 4355
+        },
+        "previous": {
+          "numerator": 3539,
+          "denominator": 4210
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints. 2026's share is year to date (to 3 Dec) but is still a fair comparison against a full year."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4352
+          },
+          "previous": {
+            "numerator": 4526
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 2473
+          },
+          "previous": {
+            "numerator": 832
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 207995
+          },
+          "previous": {
+            "numerator": 5178260
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher. 2026 is a partial year (to 3 Dec), and APC invoices often arrive after publication, so this total is especially incomplete."
+        }
+      ],
+      "source": "Live-queried 3 Dec 2026. 2026 is a partial year (1 Jan – 3 Dec): the compliance share is a fair comparison, but publication, preprint and APC totals are still rising and will be higher once the year is complete, especially APC spend, since invoices often arrive after publication. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
+    },
+    "compliance_ytd_vs_2016": {
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-03"
+      },
+      "comparison_period": {
+        "start": "2016-01-01",
+        "end": "2016-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-03",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3467,
+          "denominator": 4355
+        },
+        "previous": {
+          "numerator": 1532,
+          "denominator": 2468
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints. 2026's share is year to date (to 3 Dec) but is still a fair comparison against a full year."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4352
+          },
+          "previous": {
+            "numerator": 2471
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 2473
+          },
+          "previous": {
+            "numerator": 36
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date. Preprinting was barely used a decade ago. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 207995
+          },
+          "previous": {
+            "numerator": 1006098
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher. 2026 is a partial year (to 3 Dec), and APC invoices often arrive after publication, so this total is especially incomplete."
+        }
+      ],
+      "source": "Live-queried 3 Dec 2026. 2026 is a partial year (1 Jan – 3 Dec): the compliance share is a fair comparison, but publication, preprint and APC totals are still rising and will be higher once the year is complete, especially APC spend, since invoices often arrive after publication. From 2025 the policy also covers preprints, so 2016 compliance was measured under the old policy, on far fewer publications overall."
+    },
+    "compliance_ytd_vs_2023": {
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-03"
+      },
+      "comparison_period": {
+        "start": "2023-01-01",
+        "end": "2023-12-31"
+      },
+      "comparison_note": "before policy change",
+      "retrieved": "2026-12-03",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 3467,
+          "denominator": 4355
+        },
+        "previous": {
+          "numerator": 3511,
+          "denominator": 4136
+        },
+        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints. 2026's share is year to date (to 3 Dec) but is still a fair comparison against a full year."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Unique publications",
+          "current": {
+            "numerator": 4352
+          },
+          "previous": {
+            "numerator": 4398
+          },
+          "info": "Journal articles, plus preprints without a journal article, so each piece of research counts once. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "is_preprint",
+          "format": "count",
+          "label": "Preprints",
+          "current": {
+            "numerator": 2473
+          },
+          "previous": {
+            "numerator": 1219
+          },
+          "info": "Preprints by grantees or foundation authors, by publication date. 2026 is a partial year (to 3 Dec), so this total will keep rising."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 207995
+          },
+          "previous": {
+            "numerator": 5286607
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher. 2026 is a partial year (to 3 Dec), and APC invoices often arrive after publication, so this total is especially incomplete."
+        }
+      ],
+      "source": "Live-queried 3 Dec 2026. 2026 is a partial year (1 Jan – 3 Dec): the compliance share is a fair comparison, but publication, preprint and APC totals are still rising and will be higher once the year is complete, especially APC spend, since invoices often arrive after publication. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
+    },
     "compliance_impact": {
       "period": {
         "start": "2025-01-01",
@@ -731,6 +1139,201 @@
     }
   },
   "trends": {
+    "compliance_monthly_vs_2024": {
+      "period": { "start": "2026-01-01", "end": "2026-12-03" },
+      "format": "percent",
+      "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "comparison_period": { "start": "2024-01-01", "end": "2024-12-31" },
+      "comparison_note": "before policy change",
+      "lines": [
+        {
+          "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
+          "points": [
+            { "numerator": 401, "denominator": 597 },
+            { "numerator": 654, "denominator": 916 },
+            { "numerator": 993, "denominator": 1347 },
+            { "numerator": 1338, "denominator": 1777 },
+            { "numerator": 1637, "denominator": 2149 },
+            { "numerator": 1999, "denominator": 2596 },
+            { "numerator": 2340, "denominator": 3010 },
+            { "numerator": 2627, "denominator": 3345 },
+            { "numerator": 2958, "denominator": 3742 },
+            { "numerator": 3263, "denominator": 4105 },
+            { "numerator": 3495, "denominator": 4401 },
+            { "numerator": 3499, "denominator": 4408, "partial": true }
+          ]
+        },
+        {
+          "label": "2024", "end_label": "2024", "style": "muted",
+          "points": [
+            { "numerator": 398, "denominator": 475 },
+            { "numerator": 668, "denominator": 792 },
+            { "numerator": 979, "denominator": 1158 },
+            { "numerator": 1231, "denominator": 1466 },
+            { "numerator": 1576, "denominator": 1858 },
+            { "numerator": 1823, "denominator": 2146 },
+            { "numerator": 2158, "denominator": 2522 },
+            { "numerator": 2412, "denominator": 2840 },
+            { "numerator": 2655, "denominator": 3143 },
+            { "numerator": 2951, "denominator": 3499 },
+            { "numerator": 3248, "denominator": 3861 },
+            { "numerator": 3539, "denominator": 4210 }
+          ]
+        }
+      ],
+      "caption": "Cumulative policy compliance, 2026 so far vs 2024, month by month",
+      "rows": [
+        { "format": "currency", "label": "Spent on APCs", "better": "down",
+          "current": { "numerator": 207995 }, "previous": { "numerator": 5178260 },
+          "info": "Total APCs on record." },
+        { "format": "count", "label": "Preprints",
+          "current": { "numerator": 2473 }, "previous": { "numerator": 832 },
+          "info": "Preprints by publication date." }
+      ],
+      "retrieved": "2026-12-03",
+      "source": "Live-queried 3 Dec 2026: cumulative is_compliant_publication / is_covered_by_policy by published_date, month by month. Jan–Nov compare full month to full month; 2026's December point covers only 1–3 Dec, against 2024's complete December, so that last step is not quite apples to apples. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
+    },
+    "compliance_monthly_vs_2016": {
+      "period": { "start": "2026-01-01", "end": "2026-12-03" },
+      "format": "percent",
+      "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "comparison_period": { "start": "2016-01-01", "end": "2016-12-31" },
+      "comparison_note": "before policy change",
+      "lines": [
+        {
+          "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
+          "points": [
+            { "numerator": 401, "denominator": 597 },
+            { "numerator": 654, "denominator": 916 },
+            { "numerator": 993, "denominator": 1347 },
+            { "numerator": 1338, "denominator": 1777 },
+            { "numerator": 1637, "denominator": 2149 },
+            { "numerator": 1999, "denominator": 2596 },
+            { "numerator": 2340, "denominator": 3010 },
+            { "numerator": 2627, "denominator": 3345 },
+            { "numerator": 2958, "denominator": 3742 },
+            { "numerator": 3263, "denominator": 4105 },
+            { "numerator": 3495, "denominator": 4401 },
+            { "numerator": 3499, "denominator": 4408, "partial": true }
+          ]
+        },
+        {
+          "label": "2016", "end_label": "2016", "style": "muted",
+          "points": [
+            { "numerator": 129, "denominator": 222 },
+            { "numerator": 235, "denominator": 410 },
+            { "numerator": 379, "denominator": 646 },
+            { "numerator": 476, "denominator": 839 },
+            { "numerator": 587, "denominator": 1027 },
+            { "numerator": 712, "denominator": 1216 },
+            { "numerator": 839, "denominator": 1419 },
+            { "numerator": 962, "denominator": 1601 },
+            { "numerator": 1097, "denominator": 1811 },
+            { "numerator": 1238, "denominator": 2019 },
+            { "numerator": 1407, "denominator": 2270 },
+            { "numerator": 1532, "denominator": 2468 }
+          ]
+        }
+      ],
+      "caption": "Cumulative policy compliance, 2026 so far vs 2016, month by month",
+      "rows": [
+        { "format": "currency", "label": "Spent on APCs", "better": "down",
+          "current": { "numerator": 207995 }, "previous": { "numerator": 1006098 },
+          "info": "Total APCs on record." },
+        { "format": "count", "label": "Preprints",
+          "current": { "numerator": 2473 }, "previous": { "numerator": 36 },
+          "info": "Preprints by publication date. Preprinting was barely used a decade ago." }
+      ],
+      "retrieved": "2026-12-03",
+      "source": "Live-queried 3 Dec 2026: cumulative is_compliant_publication / is_covered_by_policy by published_date, month by month. Jan–Nov compare full month to full month; 2026's December point covers only 1–3 Dec, against 2016's complete December, so that last step is not quite apples to apples. From 2025 the policy also covers preprints, so 2016 compliance was measured under the old policy, on far fewer publications overall."
+    },
+    "compliance_monthly_vs_2023": {
+      "period": { "start": "2026-01-01", "end": "2026-12-03" },
+      "format": "percent",
+      "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "comparison_period": { "start": "2023-01-01", "end": "2023-12-31" },
+      "comparison_note": "before policy change",
+      "lines": [
+        {
+          "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
+          "points": [
+            { "numerator": 401, "denominator": 597 },
+            { "numerator": 654, "denominator": 916 },
+            { "numerator": 993, "denominator": 1347 },
+            { "numerator": 1338, "denominator": 1777 },
+            { "numerator": 1637, "denominator": 2149 },
+            { "numerator": 1999, "denominator": 2596 },
+            { "numerator": 2340, "denominator": 3010 },
+            { "numerator": 2627, "denominator": 3345 },
+            { "numerator": 2958, "denominator": 3742 },
+            { "numerator": 3263, "denominator": 4105 },
+            { "numerator": 3495, "denominator": 4401 },
+            { "numerator": 3499, "denominator": 4408, "partial": true }
+          ]
+        },
+        {
+          "label": "2023", "end_label": "2023", "style": "muted",
+          "points": [
+            { "numerator": 337, "denominator": 412 },
+            { "numerator": 631, "denominator": 755 },
+            { "numerator": 957, "denominator": 1149 },
+            { "numerator": 1218, "denominator": 1446 },
+            { "numerator": 1537, "denominator": 1821 },
+            { "numerator": 1822, "denominator": 2171 },
+            { "numerator": 2115, "denominator": 2512 },
+            { "numerator": 2403, "denominator": 2841 },
+            { "numerator": 2665, "denominator": 3145 },
+            { "numerator": 2961, "denominator": 3487 },
+            { "numerator": 3252, "denominator": 3826 },
+            { "numerator": 3511, "denominator": 4136 }
+          ]
+        }
+      ],
+      "caption": "Cumulative policy compliance, 2026 so far vs 2023, month by month",
+      "rows": [
+        { "format": "currency", "label": "Spent on APCs", "better": "down",
+          "current": { "numerator": 207995 }, "previous": { "numerator": 5286607 },
+          "info": "Total APCs on record." },
+        { "format": "count", "label": "Preprints",
+          "current": { "numerator": 2473 }, "previous": { "numerator": 1219 },
+          "info": "Preprints by publication date." }
+      ],
+      "retrieved": "2026-12-03",
+      "source": "Live-queried 3 Dec 2026: cumulative is_compliant_publication / is_covered_by_policy by published_date, month by month. Jan–Nov compare full month to full month; 2026's December point covers only 1–3 Dec, against 2023's complete December, so that last step is not quite apples to apples. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
+    },
+    "compliance_trend": {
+      "period": { "start": "2022-01-01", "end": "2026-12-03" },
+      "format": "percent",
+      "categories": ["2022", "2023", "2024", "2025", "2026"],
+      "policy_start": "2025",
+      "policy_table_label": "policy covers preprints from here",
+      "lines": [
+        {
+          "label": "Policy compliance",
+          "style": "accent",
+          "points": [
+            { "numerator": 3711, "denominator": 4430 },
+            { "numerator": 3511, "denominator": 4136 },
+            { "numerator": 3539, "denominator": 4210 },
+            { "numerator": 3717, "denominator": 4706 },
+            { "numerator": 3467, "denominator": 4355, "partial": true }
+          ],
+          "end_label": "Actual"
+        }
+      ],
+      "compared_with": "vs 2024, before the policy change",
+      "hero": {
+        "format": "percent",
+        "label": "Policy compliance so far in 2026",
+        "current": { "numerator": 3467, "denominator": 4355 },
+        "previous": { "numerator": 3539, "denominator": 4210 },
+        "info": "2026 is a partial year (1 Jan – 3 Dec), compared against the same share for all of 2024, the last year before the policy covered preprints."
+      },
+      "caption": "Policy compliance by year, 2026 to date",
+      "note": "2026: 1 Jan – 3 Dec so far",
+      "retrieved": "2026-12-03",
+      "source": "Live-queried 3 Dec 2026: is_compliant_publication / is_covered_by_policy by published_date, year by year. 2026 is a partial year (1 Jan – 3 Dec), so this point will keep moving until the year is complete. From 2025 the policy also covers preprints, so earlier years were measured under the old policy."
+    },
     "preprint_share": {
       "period": {
         "start": "2020-01-01",
