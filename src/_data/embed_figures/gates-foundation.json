@@ -1322,39 +1322,6 @@
       "retrieved": "2026-12-03",
       "source": "Live-queried 3 Dec 2026: cumulative is_compliant_publication / is_covered_by_policy by published_date, month by month. Jan–Nov compare full month to full month; 2026's December point covers only 1–3 Dec, against 2023's complete December, so that last step is not quite apples to apples. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
     },
-    "compliance_trend": {
-      "period": { "start": "2022-01-01", "end": "2026-12-03" },
-      "format": "percent",
-      "categories": ["2022", "2023", "2024", "2025", "2026"],
-      "policy_start": "2025",
-      "policy_table_label": "policy covers preprints from here",
-      "lines": [
-        {
-          "label": "Policy compliance",
-          "style": "accent",
-          "points": [
-            { "numerator": 3711, "denominator": 4430 },
-            { "numerator": 3511, "denominator": 4136 },
-            { "numerator": 3539, "denominator": 4210 },
-            { "numerator": 3717, "denominator": 4706 },
-            { "numerator": 3467, "denominator": 4355, "partial": true }
-          ],
-          "end_label": "Actual"
-        }
-      ],
-      "compared_with": "vs 2024, before the policy change",
-      "hero": {
-        "format": "percent",
-        "label": "Policy compliance so far in 2026",
-        "current": { "numerator": 3467, "denominator": 4355 },
-        "previous": { "numerator": 3539, "denominator": 4210 },
-        "info": "2026 is a partial year (1 Jan – 3 Dec), compared against the same share for all of 2024, the last year before the policy covered preprints."
-      },
-      "caption": "Policy compliance by year, 2026 to date",
-      "note": "2026: 1 Jan – 3 Dec so far",
-      "retrieved": "2026-12-03",
-      "source": "Live-queried 3 Dec 2026: is_compliant_publication / is_covered_by_policy by published_date, year by year. 2026 is a partial year (1 Jan – 3 Dec), so this point will keep moving until the year is complete. From 2025 the policy also covers preprints, so earlier years were measured under the old policy."
-    },
     "preprint_share": {
       "period": {
         "start": "2020-01-01",

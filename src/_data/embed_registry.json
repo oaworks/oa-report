@@ -62,11 +62,6 @@
   {
     "org": "gates-foundation",
     "type": "trend",
-    "metric": "compliance_trend"
-  },
-  {
-    "org": "gates-foundation",
-    "type": "trend",
     "metric": "preprint_share_percent"
   },
   {
