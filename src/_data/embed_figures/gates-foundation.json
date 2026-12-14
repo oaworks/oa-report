@@ -231,19 +231,22 @@
       },
       "figures": [
         {
-          "metric": "is_preprint",
-          "format": "count",
-          "label": "Preprints",
+          "metric": "is_free_to_read",
+          "denominator_metric": "is_paper",
+          "format": "percent",
+          "label": "Free to read",
           "current": {
-            "numerator": 14
+            "numerator": 409,
+            "denominator": 482
           },
           "previous": {
-            "numerator": 5
+            "numerator": 441,
+            "denominator": 497
           },
-          "info": "Preprints by grantees or foundation authors, by publication date."
+          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
         }
       ],
-      "source": "Yearly is_preprint counts from the live API, as in the preprint Trends. Only completed years are used."
+      "source": "Yearly is_free_to_read and is_paper counts from the live API on 14 Dec 2026. Only completed years are used."
     },
     "lmic_authors": {
       "period": {
@@ -309,7 +312,7 @@
           "numerator": 39,
           "denominator": 102
         },
-        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints."
+        "info": "Journal articles with a CC BY, CC0 or public domain licence from the publisher or a repository, out of those covered by the policy (grants made from 1 July 2019)."
       },
       "figures": [
         {
@@ -325,16 +328,19 @@
           "info": "Journal articles by grantees or foundation authors, by publication date."
         },
         {
-          "metric": "is_preprint",
-          "format": "count",
-          "label": "Preprints",
+          "metric": "is_free_to_read",
+          "denominator_metric": "is_paper",
+          "format": "percent",
+          "label": "Free to read",
           "current": {
-            "numerator": 14
+            "numerator": 409,
+            "denominator": 482
           },
           "previous": {
-            "numerator": 5
+            "numerator": 441,
+            "denominator": 497
           },
-          "info": "Preprints by grantees or foundation authors, by publication date."
+          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
         },
         {
           "metric": "has_apc",
@@ -351,7 +357,7 @@
           "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
         }
       ],
-      "source": "Counted on 14 Dec 2026. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
+      "source": "Counted on 14 Dec 2026."
     },
     "compliance_vs_2024": {
       "period": {
@@ -362,7 +368,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -430,7 +435,6 @@
         "start": "2015-01-01",
         "end": "2015-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -498,7 +502,6 @@
         "start": "2023-01-01",
         "end": "2023-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -566,7 +569,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -634,7 +636,6 @@
         "start": "2016-01-01",
         "end": "2016-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -702,7 +703,6 @@
         "start": "2023-01-01",
         "end": "2023-12-31"
       },
-      "comparison_note": "before policy change",
       "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
@@ -770,7 +770,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "share": {
         "metric": "is_compliant_publication",
         "denominator_metric": "is_covered_by_policy",
@@ -847,7 +846,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "share": {
         "metric": "is_compliant_publication AND NOT has_apc",
         "denominator_metric": "is_compliant_publication",
@@ -913,7 +911,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "share": {
         "metric": "is_preprint",
         "denominator_metrics": [
@@ -968,7 +965,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "share": {
         "metric": "has_apc",
         "denominator_metric": "is_paper",
@@ -1024,7 +1020,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "hero": {
         "metric": "has_apc",
         "aggregate": "sum:supplements.apc_cost",
@@ -1077,7 +1072,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "comparison_note": "before the policy change",
       "share": {
         "metric": "is_compliant_publication AND is_preprint",
         "denominator_metric": "is_compliant_publication",
@@ -1143,7 +1137,6 @@
       "format": "percent",
       "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       "comparison_period": { "start": "2024-01-01", "end": "2024-12-31" },
-      "comparison_note": "before policy change",
       "lines": [
         {
           "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
@@ -1185,7 +1178,7 @@
         "label": "Policy compliance so far in 2026",
         "current": { "numerator": 42, "denominator": 88 },
         "previous": { "numerator": 39, "denominator": 102 },
-        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2024, the last year before the policy covered preprints."
+        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2024."
       },
       "caption": "Cumulative policy compliance, 2026 so far vs 2024, month by month",
       "rows": [
@@ -1204,7 +1197,6 @@
       "format": "percent",
       "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       "comparison_period": { "start": "2016-01-01", "end": "2016-12-31" },
-      "comparison_note": "before policy change",
       "lines": [
         {
           "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
@@ -1246,7 +1238,7 @@
         "label": "Policy compliance so far in 2026",
         "current": { "numerator": 42, "denominator": 88 },
         "previous": { "numerator": 135, "denominator": 949 },
-        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2016, a decade before the current, broader policy."
+        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2016."
       },
       "caption": "Cumulative policy compliance, 2026 so far vs 2016, month by month",
       "rows": [
@@ -1265,7 +1257,6 @@
       "format": "percent",
       "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       "comparison_period": { "start": "2023-01-01", "end": "2023-12-31" },
-      "comparison_note": "before policy change",
       "lines": [
         {
           "label": "2026 so far", "end_label": "2026 so far", "style": "accent",
@@ -1307,7 +1298,7 @@
         "label": "Policy compliance so far in 2026",
         "current": { "numerator": 42, "denominator": 88 },
         "previous": { "numerator": 56, "denominator": 135 },
-        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2023, before the policy covered preprints."
+        "info": "2026 is a partial year (1 Jan – 14 Dec), compared against the same share for all of 2023."
       },
       "caption": "Cumulative policy compliance, 2026 so far vs 2023, month by month",
       "rows": [
@@ -1336,7 +1327,6 @@
         "2025",
         "2026"
       ],
-      "policy_start": "2025",
       "lines": [
         {
           "label": "Preprint share",
@@ -1428,77 +1418,56 @@
       ],
       "lines": [
         {
-          "label": "Preprint share",
+          "label": "Free-to-read share",
           "style": "accent",
           "points": [
             {
-              "numerator": 13,
-              "denominator": 890
+              "numerator": 678,
+              "denominator": 877
             },
             {
-              "numerator": 7,
-              "denominator": 836
+              "numerator": 648,
+              "denominator": 829
             },
             {
-              "numerator": 9,
-              "denominator": 761
+              "numerator": 653,
+              "denominator": 752
             },
             {
-              "numerator": 5,
-              "denominator": 606
+              "numerator": 518,
+              "denominator": 601
             },
             {
-              "numerator": 5,
-              "denominator": 502
+              "numerator": 441,
+              "denominator": 497
             },
             {
-              "numerator": 14,
-              "denominator": 496
+              "numerator": 409,
+              "denominator": 482
             },
             {
-              "numerator": 18,
-              "denominator": 370,
+              "numerator": 263,
+              "denominator": 352,
               "partial": true
             }
-          ],
-          "end_label": "Actual"
-        },
-        {
-          "label": "Pre-policy trend",
-          "style": "expected",
-          "method": "Ordinary least squares (OLS) fit of 2020–2024, extended to 2025",
-          "missing_text": "Not projected",
-          "points": [
-            null,
-            null,
-            null,
-            null,
-            {
-              "value": 0.87
-            },
-            {
-              "value": 0.78
-            }
-          ],
-          "end_label": "Expected",
-          "info": "1% if the 2020–2024 trend had continued (ordinary least squares fit)."
+          ]
         }
       ],
       "compared_with": "vs 2024",
       "hero": {
         "format": "percent",
-        "label": "Preprint share in 2025",
+        "label": "Free to read in 2025",
         "current": {
-          "numerator": 14,
-          "denominator": 496
+          "numerator": 409,
+          "denominator": 482
         },
         "previous": {
-          "numerator": 5,
-          "denominator": 502
-        }
+          "numerator": 441,
+          "denominator": 497
+        },
+        "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
       },
-      "caption": "Preprint share by year",
-      "note": "Expected: where the 2020–2024 trend was heading"
+      "caption": "Free-to-read share of journal articles by year"
     },
     "free_vs_paid": {
       "period": {
@@ -1515,8 +1484,6 @@
         "2025",
         "2026"
       ],
-      "policy_start": "2024",
-      "policy_table_label": "last year before the policy change",
       "note": "Share of journal articles",
       "lines": [
         {
