@@ -299,6 +299,7 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
+      "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
         "denominator_metric": "is_covered_by_policy",
@@ -312,52 +313,55 @@
           "numerator": 39,
           "denominator": 102
         },
-        "info": "Journal articles with a CC BY, CC0 or public domain licence from the publisher or a repository, out of those covered by the policy (grants made from 1 July 2019)."
+        "info": "Journal articles from grants made from 1 July 2019 that are under a CC BY, CC0 or public domain licence from the publisher or a repository.",
+        "parts": [
+          {
+            "numerator": 52,
+            "swatch": "accent"
+          },
+          {
+            "numerator": 48,
+            "swatch": "muted"
+          },
+          {
+            "numerator": 19,
+            "swatch": "light"
+          }
+        ]
       },
       "figures": [
         {
-          "metric": "is_unique_publication",
+          "metric": "is_compliant",
           "format": "count",
-          "label": "Journal articles",
+          "label": "Compliant",
+          "swatch": "accent",
           "current": {
-            "numerator": 482
+            "numerator": 52
           },
-          "previous": {
-            "numerator": 497
-          },
-          "info": "Journal articles by grantees or foundation authors, by publication date."
+          "info": "Free to read under CC BY, CC0 or public domain, as the policy requires."
         },
         {
-          "metric": "is_free_to_read",
-          "denominator_metric": "is_paper",
-          "format": "percent",
-          "label": "Free to read",
+          "metric": "is_covered_by_policy AND is_free_to_read AND NOT is_compliant",
+          "format": "count",
+          "label": "Free to read, other licence",
+          "swatch": "muted",
           "current": {
-            "numerator": 409,
-            "denominator": 482
+            "numerator": 48
           },
-          "previous": {
-            "numerator": 441,
-            "denominator": 497
-          },
-          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
+          "info": "Free to read, but under a non-commercial licence or no licence, so not compliant."
         },
         {
-          "metric": "has_apc",
-          "aggregate": "sum:supplements.apc_cost",
-          "format": "currency",
-          "label": "Spent on APCs",
-          "better": "down",
+          "metric": "is_covered_by_policy AND NOT is_free_to_read",
+          "format": "count",
+          "label": "Not free to read",
+          "swatch": "light",
           "current": {
-            "numerator": 1037839
+            "numerator": 19
           },
-          "previous": {
-            "numerator": 943268
-          },
-          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
+          "info": "Behind a paywall."
         }
       ],
-      "source": "Counted on 14 Dec 2026."
+      "source": "Live-queried 14 Dec 2026: is_covered_by_policy split by is_compliant and is_free_to_read. In 2024: 39 compliant, 53 free to read under another licence, 10 not free to read, of 102."
     },
     "compliance_vs_2024": {
       "period": {
