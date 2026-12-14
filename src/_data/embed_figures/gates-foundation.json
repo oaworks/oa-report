@@ -226,8 +226,8 @@
         "end": "2025-12-31"
       },
       "comparison_period": {
-        "start": "2024-01-01",
-        "end": "2024-12-31"
+        "start": "2019-01-01",
+        "end": "2019-12-31"
       },
       "figures": [
         {
@@ -240,13 +240,13 @@
             "denominator": 482
           },
           "previous": {
-            "numerator": 441,
-            "denominator": 497
+            "numerator": 524,
+            "denominator": 733
           },
           "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
         }
       ],
-      "source": "Yearly is_free_to_read and is_paper counts from the live API on 14 Dec 2026. Only completed years are used."
+      "source": "Yearly is_free_to_read and is_paper counts from the live API on 14 Dec 2026."
     },
     "lmic_authors": {
       "period": {
