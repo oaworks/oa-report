@@ -372,7 +372,6 @@
         "start": "2024-01-01",
         "end": "2024-12-31"
       },
-      "retrieved": "2026-12-14",
       "share": {
         "metric": "is_compliant_publication",
         "denominator_metric": "is_covered_by_policy",
@@ -386,7 +385,7 @@
           "numerator": 39,
           "denominator": 102
         },
-        "info": "Publications with a CC BY, CC0 or public domain licence from the publisher, a repository or the preprint. From 2025, the policy also covers preprints."
+        "info": "Journal articles with a CC BY, CC0 or public domain licence from the publisher or a repository, out of those covered by the policy (grants made from 1 July 2019)."
       },
       "figures": [
         {
@@ -402,16 +401,19 @@
           "info": "Journal articles by grantees or foundation authors, by publication date."
         },
         {
-          "metric": "is_preprint",
-          "format": "count",
-          "label": "Preprints",
+          "metric": "is_free_to_read",
+          "denominator_metric": "is_paper",
+          "format": "percent",
+          "label": "Free to read",
           "current": {
-            "numerator": 14
+            "numerator": 409,
+            "denominator": 482
           },
           "previous": {
-            "numerator": 5
+            "numerator": 441,
+            "denominator": 497
           },
-          "info": "Preprints by grantees or foundation authors, by publication date."
+          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
         },
         {
           "metric": "has_apc",
@@ -428,7 +430,8 @@
           "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
         }
       ],
-      "source": "Live-queried 114 Dec 2026. From 2025 the policy also covers preprints, so 2024 compliance was measured under the old policy."
+      "source": "Counted on 14 Dec 2026.",
+      "retrieved": "2026-12-14"
     },
     "compliance_vs_2015": {
       "period": {
@@ -562,7 +565,7 @@
           "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
         }
       ],
-      "source": "Live-queried 114 Dec 2026. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
+      "source": "Live-queried 14 Dec 2026. From 2025 the policy also covers preprints, so 2023 compliance was measured under the old policy."
     },
     "compliance_ytd_vs_2024": {
       "period": {
