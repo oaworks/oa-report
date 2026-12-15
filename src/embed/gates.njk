@@ -49,7 +49,7 @@ eleventyExcludeFromCollections: true
           <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-900">{{ group.title }}</h3>
           <div class="flex flex-col divide-y divide-neutral-200 rounded-sm bg-neutral-100 p-10">
             {% for item in group.items %}
-              {{ row(item.type, item.metric, embed_stories[item.type][item.metric], item.note) }}
+              {{ row(item.type, item.metric, embed_stories["gates-foundation"][item.type][item.metric], item.note) }}
             {% endfor %}
           </div>
         </section>
