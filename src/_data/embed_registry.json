@@ -88,5 +88,30 @@
     "org": "wellcome",
     "type": "trend",
     "metric": "das_share"
+  },
+  {
+    "org": "rwjf",
+    "type": "tile",
+    "metric": "is_unique_publication_2025"
+  },
+  {
+    "org": "rwjf",
+    "type": "comparison",
+    "metric": "free_to_read_growth"
+  },
+  {
+    "org": "rwjf",
+    "type": "headline",
+    "metric": "compliance"
+  },
+  {
+    "org": "rwjf",
+    "type": "headline",
+    "metric": "compliance_vs_2024"
+  },
+  {
+    "org": "rwjf",
+    "type": "trend",
+    "metric": "free_to_read_share"
   }
 ]
