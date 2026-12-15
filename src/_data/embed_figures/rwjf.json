@@ -1,0 +1,270 @@
+{
+  "source": {
+    "api": "https://api.oa.works/report/works/count",
+    "retrieved": "2026-12-14",
+    "note": "Hard-coded counts from the live API. Replace this file (same shape) to plug in live data.",
+    "aggregations": "https://bg.api.oa.works/report/works (POST, e.g. APC spend)"
+  },
+  "org": {
+    "id": "rwjf",
+    "name": "Robert Wood Johnson Foundation",
+    "report_url": "https://oa.report/rwjf",
+    "accent": null
+  },
+  "figures": {
+    "is_unique_publication_2025": {
+      "metric": "is_unique_publication",
+      "period": "2025",
+      "format": "count",
+      "numerator": 482,
+      "label": "Journal articles",
+      "definition": "Journal articles published by grantees or authors at the foundation.",
+      "retrieved": "2026-12-14"
+    }
+  },
+  "comparisons": {
+    "preprint_growth": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2019-01-01",
+        "end": "2019-12-31"
+      },
+      "figures": [
+        {
+          "metric": "is_free_to_read",
+          "denominator_metric": "is_paper",
+          "format": "percent",
+          "label": "Free to read",
+          "current": {
+            "numerator": 409,
+            "denominator": 482
+          },
+          "previous": {
+            "numerator": 524,
+            "denominator": 733
+          },
+          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
+        }
+      ],
+      "source": "Yearly is_free_to_read and is_paper counts from the live API on 14 Dec 2026."
+    }
+  },
+  "headlines": {
+    "compliance": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "retrieved": "2026-12-14",
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 52,
+          "denominator": 119
+        },
+        "previous": {
+          "numerator": 39,
+          "denominator": 102
+        },
+        "info": "Journal articles from grants made from 1 July 2019 that are under a CC BY, CC0 or public domain licence from the publisher or a repository.",
+        "parts": [
+          {
+            "numerator": 52,
+            "swatch": "accent"
+          },
+          {
+            "numerator": 48,
+            "swatch": "muted"
+          },
+          {
+            "numerator": 19,
+            "swatch": "light"
+          }
+        ]
+      },
+      "figures": [
+        {
+          "metric": "is_compliant",
+          "format": "count",
+          "label": "Compliant",
+          "swatch": "accent",
+          "current": {
+            "numerator": 52
+          },
+          "info": "Free to read under CC BY, CC0 or public domain, as the policy requires."
+        },
+        {
+          "metric": "is_covered_by_policy AND is_free_to_read AND NOT is_compliant",
+          "format": "count",
+          "label": "Free to read, other licence",
+          "swatch": "muted",
+          "current": {
+            "numerator": 48
+          },
+          "info": "Free to read, but under a non-commercial licence or no licence, so not compliant."
+        },
+        {
+          "metric": "is_covered_by_policy AND NOT is_free_to_read",
+          "format": "count",
+          "label": "Not free to read",
+          "swatch": "light",
+          "current": {
+            "numerator": 19
+          },
+          "info": "Behind a paywall."
+        }
+      ],
+      "source": "Live-queried 14 Dec 2026: is_covered_by_policy split by is_compliant and is_free_to_read. In 2024: 39 compliant, 53 free to read under another licence, 10 not free to read, of 102."
+    },
+    "compliance_vs_2024": {
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "comparison_period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "share": {
+        "metric": "is_compliant_publication",
+        "denominator_metric": "is_covered_by_policy",
+        "format": "percent",
+        "label": "Policy compliance",
+        "current": {
+          "numerator": 52,
+          "denominator": 119
+        },
+        "previous": {
+          "numerator": 39,
+          "denominator": 102
+        },
+        "info": "Journal articles with a CC BY, CC0 or public domain licence from the publisher or a repository, out of those covered by the policy (grants made from 1 July 2019)."
+      },
+      "figures": [
+        {
+          "metric": "is_unique_publication",
+          "format": "count",
+          "label": "Journal articles",
+          "current": {
+            "numerator": 482
+          },
+          "previous": {
+            "numerator": 497
+          },
+          "info": "Journal articles by grantees or foundation authors, by publication date."
+        },
+        {
+          "metric": "is_free_to_read",
+          "denominator_metric": "is_paper",
+          "format": "percent",
+          "label": "Free to read",
+          "current": {
+            "numerator": 409,
+            "denominator": 482
+          },
+          "previous": {
+            "numerator": 441,
+            "denominator": 497
+          },
+          "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
+        },
+        {
+          "metric": "has_apc",
+          "aggregate": "sum:supplements.apc_cost",
+          "format": "currency",
+          "label": "Spent on APCs",
+          "better": "down",
+          "current": {
+            "numerator": 1037839
+          },
+          "previous": {
+            "numerator": 943268
+          },
+          "info": "Total of the APCs OA.Report knows about, so the real figure may be higher."
+        }
+      ],
+      "source": "Counted on 14 Dec 2026.",
+      "retrieved": "2026-12-14"
+    }
+  },
+  "trends": {
+    "preprint_share_percent": {
+      "period": {
+        "start": "2020-01-01",
+        "end": "2026-12-14"
+      },
+      "format": "percent",
+      "categories": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "lines": [
+        {
+          "label": "Free-to-read share",
+          "style": "accent",
+          "points": [
+            {
+              "numerator": 678,
+              "denominator": 877
+            },
+            {
+              "numerator": 648,
+              "denominator": 829
+            },
+            {
+              "numerator": 653,
+              "denominator": 752
+            },
+            {
+              "numerator": 518,
+              "denominator": 601
+            },
+            {
+              "numerator": 441,
+              "denominator": 497
+            },
+            {
+              "numerator": 409,
+              "denominator": 482
+            },
+            {
+              "numerator": 263,
+              "denominator": 352,
+              "partial": true
+            }
+          ]
+        }
+      ],
+      "compared_with": "vs 2024",
+      "hero": {
+        "format": "percent",
+        "label": "Free to read in 2025",
+        "current": {
+          "numerator": 409,
+          "denominator": 482
+        },
+        "previous": {
+          "numerator": 441,
+          "denominator": 497
+        },
+        "info": "Journal articles that anyone can read for free, on the publisher’s site, in a repository or as a preprint."
+      },
+      "caption": "Free-to-read share of journal articles by year"
+    }
+  }
+}
