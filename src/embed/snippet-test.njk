@@ -1,65 +1,44 @@
 ---
+layout: layouts/base.njk
+permalink: "embed/snippet-test/"
 eleventyExcludeFromCollections: true
 ---
-{#- The literal snippet a client pastes, twice (GH#4005): a real org/type/
-    metric combination, and a wrong one to check it fails silently. No
-    doctype hacks, no server-rendered card — if this page works, the real
-    pipeline works. -#}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Embed snippet test</title>
-</head>
-<body>
-  <h1>Tile</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025"></div>
-  <script src="/embed.js"></script>
+{#- GH#4005: one live embed per type, for a first look by RWJF. Uses the
+    literal short-form <script> snippet a client pastes, so this page
+    previews exactly what they would get, not a server-rendered stand-in.
+    Figures are RWJF’s, kept under the gates-foundation identifiers on this
+    branch only. Layout follows gates-final.njk. -#}
 
-  <h1>Comparison</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="comparison" data-oareport-metric="preprint_growth" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="comparison" data-oareport-metric="preprint_growth"></div>
-  <script src="/embed.js"></script>
+{% set data = embed_figures["gates-foundation"] %}
 
-  <h1>Headline</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="headline" data-oareport-metric="compliance" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="headline" data-oareport-metric="compliance"></div>
-  <script src="/embed.js"></script>
+{% set rows = [
+  { title: "Tile", type: "tile", metric: "is_unique_publication_2025",
+    story: "Grantees and foundation authors published 482 journal articles in 2025, keeping pace with the 497 published in 2024." },
+  { title: "Comparison", type: "comparison", metric: "preprint_growth",
+    story: "Most RWJF-funded research is free to read: 85% of 2025 journal articles, up from 71% in 2019." },
+  { title: "Headline: compliance", type: "headline", metric: "compliance_vs_2024",
+    story: "More RWJF-funded research is meeting the open licensing policy. 44% of covered articles complied in 2025, up from 38% in 2024, and 85% of all journal articles were free to read. Spending on publishing fees (APCs) rose by a tenth." },
+  { title: "Headline: licence gap", type: "headline", metric: "compliance",
+    story: "In 2025, 84% of articles covered by RWJF’s policy were free to read, but only 44% complied. The other 48 free articles lacked the licence the policy requires, so getting licences right would nearly double compliance. Being free matters for reach, too: RWJF articles from 2020 to 2023 that are free to read have been cited about 50% more on average." },
+  { title: "Trend", type: "trend", metric: "preprint_share_percent",
+    story: "Most RWJF-funded research has been free to read every year since 2020: 85% of 2025 journal articles, up from 77% in 2020. Shares for recent years tend to grow as embargoed copies become free." }
+] %}
 
-  <h1>Trend</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="trend" data-oareport-metric="preprint_share_percent" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="trend" data-oareport-metric="preprint_share_percent"></div>
-  <script src="/embed.js"></script>
+<main class="px-4 py-6 md:px-8 md:py-10 max-w-5xl mx-auto">
+  <h1 class="text-xl md:text-3xl font-serif mb-10">{{ data.org.name }}: OA.Report embeds, live-queried {{ data.source.retrieved | date("d LLL yyyy") }}</h1>
 
-  <h1>Tile, linked to the org’s report instead of the landing page</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025" data-oareport-link="report" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025" data-oareport-link="report"></div>
-  <script src="/embed.js"></script>
-
-  <h1>Tile, with Gates’ brand colour as the accent</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025" data-oareport-accent="#313A44" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="is_unique_publication_2025" data-oareport-accent="#313A44"></div>
-  <script src="/embed.js"></script>
-
-  <h1>Wrong metric (should show nothing; check the console for why)</h1>
-  <h2>Short form</h2>
-  <script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="does-not-exist" async></script>
-  <h2>Long form</h2>
-  <div data-oareport-org="gates-foundation" data-oareport-type="tile" data-oareport-metric="does-not-exist"></div>
-  <script src="/embed.js"></script>
-</body>
-</html>
+  {% for row in rows %}
+    <section class="mb-10">
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-900">{{ row.title }}</h2>
+      <div class="rounded-sm bg-neutral-100 p-10">
+        <div class="grid w-full grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-10">
+          <div class="flex"><script src="/embed.js" data-oareport-org="gates-foundation" data-oareport-type="{{ row.type }}" data-oareport-metric="{{ row.metric }}" data-oareport-link="report" async></script></div>
+          <div class="max-w-prose">
+            <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">Story</h3>
+            <p class="text-sm text-neutral-900">{{ row.story }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+</main>
