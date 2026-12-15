@@ -398,10 +398,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1931
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 832
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -466,10 +466,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1931
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1219
+            "numerator": 880
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -922,7 +922,7 @@
           "current": { "numerator": 207995 }, "previous": { "numerator": 5178260 },
           "info": "Total APCs on record." },
         { "format": "count", "label": "Preprints",
-          "current": { "numerator": 2473 }, "previous": { "numerator": 832 },
+          "current": { "numerator": 2473 }, "previous": { "numerator": 1174 },
           "info": "Preprints by publication date." }
       ],
       "retrieved": "2026-12-03",
