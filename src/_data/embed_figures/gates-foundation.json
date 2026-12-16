@@ -36,7 +36,7 @@
       "metric": "is_preprint",
       "period": "2025",
       "format": "count",
-      "numerator": 1999,
+      "numerator": 1980,
       "label": "Preprints",
       "definition": "Preprints published by grantees or authors at the foundation."
     },
@@ -235,10 +235,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         }
@@ -330,10 +330,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -521,10 +521,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -610,10 +610,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -654,11 +654,11 @@
         "part_label": "Preprints",
         "rest_label": "Journal articles",
         "current": {
-          "numerator": 1999,
+          "numerator": 1980,
           "denominator": 5913
         },
         "previous": {
-          "numerator": 1108,
+          "numerator": 1174,
           "denominator": 5294
         }
       },
@@ -668,10 +668,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           }
         },
         {
@@ -774,10 +774,10 @@
           "format": "count",
           "label": "Preprints",
           "current": {
-            "numerator": 1999
+            "numerator": 1980
           },
           "previous": {
-            "numerator": 1108
+            "numerator": 1174
           },
           "info": "Preprints by grantees or foundation authors, by publication date."
         },
@@ -962,15 +962,15 @@
               "denominator": 5566
             },
             {
-              "numerator": 1218,
+              "numerator": 880,
               "denominator": 5329
             },
             {
-              "numerator": 1108,
+              "numerator": 1174,
               "denominator": 5294
             },
             {
-              "numerator": 1999,
+              "numerator": 1980,
               "denominator": 5913
             },
             {
@@ -1007,11 +1007,11 @@
         "format": "one_in",
         "label": "publications was a preprint in 2025",
         "current": {
-          "numerator": 1999,
+          "numerator": 1980,
           "denominator": 5913
         },
         "previous": {
-          "numerator": 1108,
+          "numerator": 1174,
           "denominator": 5294
         }
       },
@@ -1052,15 +1052,15 @@
               "denominator": 5566
             },
             {
-              "numerator": 1218,
+              "numerator": 880,
               "denominator": 5329
             },
             {
-              "numerator": 1108,
+              "numerator": 1174,
               "denominator": 5294
             },
             {
-              "numerator": 1999,
+              "numerator": 1980,
               "denominator": 5913
             },
             {
@@ -1097,11 +1097,11 @@
         "format": "percent",
         "label": "Preprint share in 2025",
         "current": {
-          "numerator": 1999,
+          "numerator": 1980,
           "denominator": 5913
         },
         "previous": {
-          "numerator": 1108,
+          "numerator": 1174,
           "denominator": 5294
         }
       },

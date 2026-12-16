@@ -7,12 +7,12 @@
   },
   "comparison": {
     "preprints_and_cc_by_share": "Grantees are preprinting more, and getting it right. In the policy’s second year, 78% of preprints met the policy so far in 2026, up from 65% at this point in 2025.",
-    "preprint_growth": "Grantees are turning to preprints to share their findings sooner. Preprints rose by 80% in the first year of the new policy.",
+    "preprint_growth": "Grantees are turning to preprints to share their findings sooner. Preprints rose by 69% in the first year of the new policy.",
     "lmic_authors": "More Gates-funded research includes authors in low- and middle-income countries, in line with the foundation’s focus on global health research funding. Since the new policy began, 12% more publications have included them, now two in three of the total."
   },
   "headline": {
     "compliance": {
-      "text": "The foundation is getting more research out for less. Now that the policy covers preprints too, 78% of Gates-funded publications complied in 2025. Preprints rose by 80%, and spending on publishing fees (APCs) more than halved.",
+      "text": "The foundation is getting more research out for less. Now that the policy covers preprints too, 78% of Gates-funded publications complied in 2025. Preprints rose by 69%, and spending on publishing fees (APCs) more than halved.",
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliance_vs_2024": {
@@ -28,7 +28,7 @@
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "compliant_without_apcs": {
-      "text": "Open research is costing the foundation less. In 2025, 83% of compliant publications met the policy without a publishing fee (APC), up from 56% in 2024. Preprints rose by 80%, and spending on publishing fees (APCs) more than halved.",
+      "text": "Open research is costing the foundation less. In 2025, 83% of compliant publications met the policy without a publishing fee (APC), up from 56% in 2024. Preprints rose by 69%, and spending on publishing fees (APCs) more than halved.",
       "audience": "For external audiences, such as grantees and other funders visiting the foundation’s Open Access policy page."
     },
     "apc_spend": {
