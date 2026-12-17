@@ -810,7 +810,11 @@ export function initInsightsAndActions(org) {
                   tableBody.innerHTML = tableRows; // Fill table with all actions
                 }
               )
-              .catch(function (error) { console.log(`${strategy} list error: ${error}`); });
+              .catch(function (error) {
+                console.log(`${strategy} list error: ${error}`);
+                // Clear stale rows from a previous date range/filter rather than leaving them showing
+                tableBody.innerHTML = `<tr><td class='px-3 py-2 text-sm text-center text-neutral-200 align-top break-words' colspan='3'>We couldn’t load this list. Please try again later.</td></tr>`;
+              });
             }
           })
           .catch(function (error) { console.log(`${strategy} error: ${error}`); });
