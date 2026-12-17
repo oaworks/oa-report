@@ -23,29 +23,31 @@ export const API_HOST_WORKS = bodyDataset.apiHostWorks;
  */
 const API_BASE_URL = bodyDataset.apiBaseUrl;
 
+const withDomain = (host) => (host && host.includes(".")) ? host : `${host}.oa.works`;
+
 /**
  * Base URL for org index requests.
  * @type {string}
  */
-export const ORGS_REPORT_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://${API_HOST_ORGS}.oa.works/report/`;
+export const ORGS_REPORT_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://${withDomain(API_HOST_ORGS)}/report/`;
 
 /**
  * Base URL for org index bg requests.
  * @type {string}
  */
-export const ORGS_REPORT_BG_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://bg.${API_HOST_ORGS}.oa.works/report/`;
+export const ORGS_REPORT_BG_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://bg.${withDomain(API_HOST_ORGS)}/report/`;
 
 /**
  * Base URL for works requests.
  * @type {string}
  */
-export const WORKS_REPORT_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://${API_HOST_WORKS}.oa.works/report/`;
+export const WORKS_REPORT_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://${withDomain(API_HOST_WORKS)}/report/`;
 
 /**
  * Base URL for works bg requests.
  * @type {string}
  */
-export const WORKS_REPORT_BG_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://bg.${API_HOST_WORKS}.oa.works/report/`;
+export const WORKS_REPORT_BG_API_BASE_URL = API_BASE_URL ? `${API_BASE_URL}/report/` : `https://bg.${withDomain(API_HOST_WORKS)}/report/`;
 
 /**
  * Endpoint for querying works with a default size of 100.
