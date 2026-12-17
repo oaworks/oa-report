@@ -11,8 +11,7 @@ Prerequisites:
 3. Install Eleventy for this project: `npm install @11ty/eleventy`
 4. Set up environment variables so that you can access the API: 
    - Create a file named `.env` at the root of the project directory
-   - Set `ELEVENTY_API_HOST_ORGS` to `"api"` (live API endpoint)
-   - Set `ELEVENTY_API_HOST_WORKS` to `"api"` (live API endpoint)
+   - Set `ELEVENTY_API_HOST_ORGS` and `ELEVENTY_API_HOST_WORKS` to `"api"` (live API endpoint), or a full host on a different domain, e.g. `"api.oaworks.dev"` (staging)
    - Set `ELEVENTY_BASE_URL` to your localhost
    - Set `ELEVENTY_NUMBER_REPORTS` to the number of reports you’d like to generate 
    - Optional: set `ELEVENTY_API_BASE_URL` to use a local API instead of the hosted ones, e.g. `"http://localhost:4080"` (no trailing slash). Leave it unset otherwise
