@@ -94,11 +94,15 @@
   <script type="module" src="/js/main.min.js"></script>
   {% endif %}
 
-  {# Preconnect to the API endpoint #}
-  <link rel="preconnect" href="https://bg.{{ env.ELEVENTY_API_HOST_ORGS | apiHost }}">
-  <link rel="preconnect" href="https://{{ env.ELEVENTY_API_HOST_ORGS | apiHost }}">
-  <link rel="preconnect" href="https://bg.{{ env.ELEVENTY_API_HOST_WORKS | apiHost }}">
-  <link rel="preconnect" href="https://{{ env.ELEVENTY_API_HOST_WORKS | apiHost }}">
+  {# Preconnect to the API endpoint (crossorigin: the report fetch() calls to these hosts are uncredentialed CORS requests) #}
+  {% set orgsHost = env.ELEVENTY_API_HOST_ORGS | apiHost %}
+  {% set worksHost = env.ELEVENTY_API_HOST_WORKS | apiHost %}
+  <link rel="preconnect" href="https://bg.{{ orgsHost }}" crossorigin>
+  <link rel="preconnect" href="https://{{ orgsHost }}" crossorigin>
+  {% if worksHost != orgsHost %}
+  <link rel="preconnect" href="https://bg.{{ worksHost }}" crossorigin>
+  <link rel="preconnect" href="https://{{ worksHost }}" crossorigin>
+  {% endif %}
 
   {# SimpleAnalytics tracking code (load early to capture URL params) #}
   <script 
