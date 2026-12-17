@@ -810,6 +810,7 @@ export function initInsightsAndActions(org) {
                   tableBody.innerHTML = tableRows; // Fill table with all actions
                 }
               )
+              .catch(function (error) { console.log(`${strategy} list error: ${error}`); });
             }
           })
           .catch(function (error) { console.log(`${strategy} error: ${error}`); });
@@ -906,6 +907,10 @@ export function initInsightsAndActions(org) {
   }).catch(error => {
     console.log(`Report ERROR: ${error}`);
     displayErrorHeader();
+    // Fail closed: hide Actions rather than leave every org’s tabs showing by default
+    ["section-tab-actions", "actions", "actions-section"].forEach((id) => {
+      document.getElementById(id)?.remove();
+    });
   }).finally(stopLoading);
 };
 
