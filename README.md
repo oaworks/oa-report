@@ -25,6 +25,6 @@ Prerequisites:
 
 | | `dev` | `stg` | `main` |
 |---|---|---|---|
-| Site | https://dev.oa.report | https://staging.oa.report | https://oa.report |
+| Site | [https://dev.oa.report](https://dev.oa.report) | [https://stg.oa.report](https://stg.oa.report) | [https://oa.report](https://oa.report) |
 | API | `api.oaworks.dev` | `api.oa.works` | `api.oa.works` |
 | Codespaces | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=dev&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdev%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=staging&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fstaging%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=main&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%main%2Fdevcontainer.json&geo=EuropeWest) |
