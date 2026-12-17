@@ -1,8 +1,10 @@
 require('dotenv').config();
 
+const withDomain = (host) => (host && host.includes(".")) ? host : `${host}.oa.works`;
+
 module.exports = async () => {
   const size = process.env.ELEVENTY_NUMBER_REPORTS || 500;
-  const base = process.env.ELEVENTY_API_BASE_URL || `https://bg.${process.env.ELEVENTY_API_HOST_ORGS}.oa.works`;
+  const base = process.env.ELEVENTY_API_BASE_URL || `https://bg.${withDomain(process.env.ELEVENTY_API_HOST_ORGS)}`;
   const url = `${base}/report/orgs?q=*&excludes=aliases,fundref,sheets,analysis,strategy,export_includes,search,allow_tdm,grantid_regex,source&size=${size}`;
   const response = await fetch(url);
 

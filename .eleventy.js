@@ -37,6 +37,10 @@ module.exports = async function (eleventyConfig) {
     Number(value).toLocaleString("en-GB")
   );
 
+  eleventyConfig.addFilter("apiHost", (host) =>
+    (host && host.includes(".")) ? host : `${host}.oa.works`
+  );
+
   /**
    * Formats a { start, end } ISO date range, e.g. "1 Jan – 3 Nov 2026"
    * or "1 Jul 2025 – 30 Jun 2026". A full calendar year shows as "2025".

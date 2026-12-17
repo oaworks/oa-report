@@ -4,8 +4,8 @@
   {% if org._source.private == true or page.fileSlug == 'report-unavailable' or page.fileSlug == 'report-list' or (page.url and page.url.startsWith('/embed/')) %}
   <meta name="robots" content="noindex">
   {% endif %}
-  {% set env = (site.base_url or '') | lower %}
-  {% set titlePrefix = '[STG] ' if 'staging.oa.report' in env or 'stg.oa.report' in env else ('[DEV] ' if 'dev.oa.report' in env or 'localhost' in env or '127.0.0.1' in env else '') %}
+  {% set baseUrl = (site.base_url or '') | lower %}
+  {% set titlePrefix = '[STG] ' if 'staging.oa.report' in baseUrl or 'stg.oa.report' in baseUrl else ('[DEV] ' if 'dev.oa.report' in baseUrl or 'localhost' in baseUrl or '127.0.0.1' in baseUrl else '') %}
   <title>{% if titlePrefix %}{{ titlePrefix }}{% endif %}{% if org._source.name %}{{ org._source.name }} — {% endif %}OA.Report: Unlock your research, simply</title>
   <meta name="description" content="{% if org._source.name %}Insights and actions for Open Access and OA policies at {{ org._source.name | safe }}{% else %}Find your publications, measure their openness, and take action to increase your Open Access policy compliance{% endif %}.">
 
@@ -94,11 +94,15 @@
   <script type="module" src="/js/main.min.js"></script>
   {% endif %}
 
-  {# Preconnect to the API endpoint #}
-  <link rel="preconnect" href="https://bg.{{ env.ELEVENTY_API_HOST_ORGS }}.oa.works">
-  <link rel="preconnect" href="https://{{ env.ELEVENTY_API_HOST_ORGS }}.oa.works">
-  <link rel="preconnect" href="https://bg.{{ env.ELEVENTY_API_HOST_WORKS }}.oa.works">
-  <link rel="preconnect" href="https://{{ env.ELEVENTY_API_HOST_WORKS }}.oa.works">
+  {# Preconnect to the API endpoint (crossorigin: the report fetch() calls to these hosts are uncredentialed CORS requests) #}
+  {% set orgsHost = env.ELEVENTY_API_HOST_ORGS | apiHost %}
+  {% set worksHost = env.ELEVENTY_API_HOST_WORKS | apiHost %}
+  <link rel="preconnect" href="https://bg.{{ orgsHost }}" crossorigin>
+  <link rel="preconnect" href="https://{{ orgsHost }}" crossorigin>
+  {% if worksHost != orgsHost %}
+  <link rel="preconnect" href="https://bg.{{ worksHost }}" crossorigin>
+  <link rel="preconnect" href="https://{{ worksHost }}" crossorigin>
+  {% endif %}
 
   {# SimpleAnalytics tracking code (load early to capture URL params) #}
   <script 
