@@ -17,7 +17,7 @@
   "license": "ISC",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/dom": "^1.8.1",
     "@phosphor-icons/web": "^2.1.1",
     "@tailwindcss/cli": "^4.3.5",
     "@tryghost/content-api": "^1.12.16",
