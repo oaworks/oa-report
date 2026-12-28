@@ -29,6 +29,7 @@
     "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0",
+    "jsdom": "^31.3.0",
     "luxon": "^3.7.2",
     "markdown-it": "^15.0.3",
     "markdown-it-attrs": "^5.0.1",
