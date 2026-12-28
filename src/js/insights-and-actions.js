@@ -17,6 +17,7 @@ import { createPopover } from './tooltip-manager.js';
 import { buildTooltipContent, buildFieldDefinitionTooltipContent, injectOrgFields } from './tooltip-content.js';
 import { getInsightsAggregationQuery, formatAggregationBucket } from './aggregated-data-query.js';
 import { startLoading, stopLoading } from './components.js';
+import { encodeMailtoValue } from './actions/mailto.js';
 
 // Cache identical count queries so we only hit the API once per unique URL
 const countQueryCache = new Map();
@@ -748,24 +749,6 @@ export function initInsightsAndActions(org) {
                     // If mailto is included, replace its body’s content with the action’s values
                     if ("mailto" in action) {
                       var mailto = orgData.hits.hits[0]._source.strategy[strategy].mailto;
-
-                      const decodeMailtoValue = function(value, fallback) {
-                        const resolvedValue = typeof value === "string" && value.length > 0 ? value : fallback;
-                        const textarea = document.createElement("textarea");
-                        textarea.innerHTML = resolvedValue.replaceAll("\'", "’");
-                        let plainText = textarea.value;
-                        let previousText;
-                        do {
-                          previousText = plainText;
-                          plainText = plainText.replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(\s[^>]*)?\/?>/g, "");
-                        } while (plainText !== previousText);
-                        return plainText
-                          .replace(/\s+/g, " ")
-                          .trim();
-                      };
-
-                      // Templates are already URL-encoded, so encode values too (e.g. & or # in a title would cut the body short)
-                      const encodeMailtoValue = (value, fallback) => encodeURIComponent(decodeMailtoValue(value, fallback));
 
                       var newMailto = mailto.replaceAll("\'", "’");
                       newMailto = newMailto.replaceAll("{doi}", encodeMailtoValue(action.DOI, "[No DOI found]"));
