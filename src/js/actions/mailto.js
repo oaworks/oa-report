@@ -1,7 +1,6 @@
 // =================================================
 // actions/mailto.js
 // Helpers for building mailto drafts for Actions
-// Kept free of imports so they can be unit tested
 // =================================================
 
 /**
