@@ -35,6 +35,8 @@ export function formatDateToISO(date) {
 /**
  * Adjusts the provided date by a specified number of days.
  * It can handle both positive and negative values for the `days` parameter.
+ * Days are added in UTC, so the result doesn't depend on the user's time zone
+ * or daylight saving changes.
  *
  * @param {number} days - The number of days to add to the date (negative values will subtract days).
  * @param {Date} date - The initial date to be adjusted.
@@ -42,6 +44,6 @@ export function formatDateToISO(date) {
  */
 export function changeDays(days, date) {
   const adjustedDate = new Date(date);
-  adjustedDate.setDate(adjustedDate.getDate() + days);
+  adjustedDate.setUTCDate(adjustedDate.getUTCDate() + days);
   return adjustedDate;
 }

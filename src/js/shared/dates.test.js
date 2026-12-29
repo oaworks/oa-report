@@ -82,14 +82,16 @@ describe('changeDays', () => {
     expect(date.toISOString()).toBe('2018-12-31T00:00:00.000Z');
   });
 
-  // Days are added in local time, so on the day clocks go forward
-  // (8 March 2026 in the US) a day is only 23 hours long
-  it('should stay on the same date when adding a day as clocks go forward', () => {
-    expect(changeDays(1, new Date(Date.UTC(2026, 2, 8))).toISOString()).toBe('2026-03-08T23:00:00.000Z');
+  // Regression tests for #4042: daylight saving changes must not affect the result
+  it('should move to the next date when clocks go forward', () => {
+    expect(changeDays(1, new Date(Date.UTC(2026, 2, 8))).toISOString()).toBe('2026-03-09T00:00:00.000Z');
   });
 
-  // On the day clocks go back (1 November 2026 in the US) a day is 25 hours long
-  it('should add 25 hours when adding a day as clocks go back', () => {
-    expect(changeDays(1, new Date(Date.UTC(2026, 10, 1))).toISOString()).toBe('2026-11-02T01:00:00.000Z');
+  it('should add exactly one day when clocks go back', () => {
+    expect(changeDays(1, new Date(Date.UTC(2026, 10, 1))).toISOString()).toBe('2026-11-02T00:00:00.000Z');
+  });
+
+  it('should go back exactly one day across clocks going forward', () => {
+    expect(changeDays(-1, new Date(Date.UTC(2026, 2, 9))).toISOString()).toBe('2026-03-08T00:00:00.000Z');
   });
 });
