@@ -4,8 +4,9 @@
 // ========================
 
 import DOMPurify from 'dompurify';
-import { WORKS_REPORT_BG_API_BASE_URL, READABLE_DATE_OPTIONS, USER_LOCALE, EXPLORE_FILTERS_LABELS, LICENSE_CODES } from './constants.js';
+import { WORKS_REPORT_BG_API_BASE_URL, USER_LOCALE, EXPLORE_FILTERS_LABELS, LICENSE_CODES } from './constants.js';
 import { createPopover } from './tooltip-manager.js';
+import { makeDateReadable, formatDateToISO } from './shared/dates.js';
 
 /** ORCID → author display name; populated by explore.js whenever the Authors table renders. */
 export const orcidDisplayNames = new Map();
@@ -137,21 +138,6 @@ export function replaceText(className, parameter, { allowHTML = false } = {}) {
 
 
 /**
- * Format a date object into a human-readable string using the user’s locale,
- * explicitly formatted as UTC to ensure consistency across different time zones.
- * By formatting dates like this, we avoid pitfalls of local timezone adjustments,
- * ensuring that the date displayed is the same date as intended,
- * regardless of the user’s local time zone settings.
- *
- * @param {Date} date - The date object to format.
- * @returns {string} The localised and UTC-formatted date string.
- */
-export function makeDateReadable(date) {
-  const optionsWithUTC = { ...READABLE_DATE_OPTIONS, timeZone: 'UTC' };
-  return date.toLocaleDateString(USER_LOCALE, optionsWithUTC);
-}
-
-/**
  * Adjusts the provided date by a specified number of days.
  * It can handle both positive and negative values for the `days` parameter.
  * 
@@ -207,18 +193,6 @@ export function makeTabCountReadable(number) {
     : Math.floor(safeNumber / 500) / 2;
 
   return `${Number.isInteger(thousands) ? thousands : thousands.toFixed(1)}K+`;
-}
-
-/**
- * Formats a Date object into an ISO 8601-formatted string representing the date portion only
- * The time portion is removed by splitting the ISO string at 'T' and taking the first part, 
- * which corresponds to the date. This format is often used in querying ElasticSearch.
- *
- * @param {Date} date - The date to format into an ISO 8601 date string.
- * @returns {string} The ISO 8601 formatted date string.
- */
-export function formatDateToISO(date) {
-  return date.toISOString().split('T')[0];
 }
 
 /**
