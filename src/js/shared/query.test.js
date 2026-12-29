@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { escapeQueryValue, unescapeQueryValue, normaliseFieldId } from './query.js';
 
-// Author names below are real values offered by the Authors (Name) filter for Gates Foundation. No real names contain
-// a backslash, so backslash cases use made-up values.
 // String.raw keeps backslashes literal, so String.raw`a\b` is the three characters a, \, b
 
 describe('escapeQueryValue', () => {

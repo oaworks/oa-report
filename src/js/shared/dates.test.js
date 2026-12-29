@@ -22,9 +22,6 @@ afterAll(() => {
   process.env.TZ = originalTimeZone;
 });
 
-// Values are real dates from OA.Report: published dates and an invoice date from
-// the works API, a date range from a report URL, and ALL_TIME_START_DATE
-
 describe('makeDateReadable', () => {
   it('should format a published date', () => {
     expect(makeDateReadable(new Date('2026-05-06'))).toBe('May 6, 2026');
