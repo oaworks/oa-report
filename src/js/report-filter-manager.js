@@ -15,13 +15,11 @@ import {
   getDecodedUrlQuery,
   updateURLParams,
   removeURLParams,
-  escapeQueryValue,
-  unescapeQueryValue,
-  normaliseFieldId,
   pluraliseNoun,
   createPopoverKeyboardFlow,
   orcidDisplayNames
 } from "./utils.js";
+import { escapeQueryValue, unescapeQueryValue, normaliseFieldId } from "./shared/query.js";
 import { ORGS_REPORT_API_BASE_URL } from "./constants/api.js";
 import { AUTHOR_BREAKDOWN_TERM } from "./aggregated-data-query.js";
 
