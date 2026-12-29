@@ -2,7 +2,7 @@
 // decodeMailtoValue uses document.createElement, so these tests need a DOM
 
 import { describe, it, expect } from 'vitest';
-import { decodeMailtoValue, encodeMailtoValue } from './mailto.js';
+import { decodeMailtoValue, encodeMailtoValue, fillMailtoTemplate } from './mailto.js';
 
 describe('decodeMailtoValue', () => {
   it('should decode HTML entities', () => {
@@ -93,5 +93,75 @@ describe('encodeMailtoValue', () => {
   // already-encoded value is encoded again
   it('should encode an already-encoded value again', () => {
     expect(encodeMailtoValue('Cats%20%26%20Dogs', '')).toBe('Cats%2520%2526%2520Dogs');
+  });
+});
+
+describe('fillMailtoTemplate', () => {
+  const createAction = (overrides) => ({
+    DOI: '10.1234/abc',
+    title: 'A title',
+    author_email_name: 'Jane Doe',
+    email: 'ENCRYPTED_EMAIL',
+    ...overrides,
+  });
+
+  it('should fill a template with the action’s values', () => {
+    const template = '{email}?subject=Ref%3A%20{doi}&body=Dear%20{author_email_name}%2C%20%E2%80%9C{title}%E2%80%9D';
+
+    expect(fillMailtoTemplate(template, createAction())).toBe(
+      '{email}?subject=Ref%3A%2010.1234%2Fabc&body=Dear%20Jane%20Doe%2C%20%E2%80%9CA%20title%E2%80%9D'
+    );
+  });
+
+  // Regression test for the bug fixed in 12acf2a0: {email} was replaced with
+  // the encrypted address before decryptEmail could fill it in
+  it('should leave {email} in place for decryptEmail to fill', () => {
+    const result = fillMailtoTemplate('{email}?body=Reply%20to%20{email}', createAction());
+
+    expect(result).toBe('{email}?body=Reply%20to%20{email}');
+    expect(result).not.toContain('ENCRYPTED_EMAIL');
+  });
+
+  it('should fill {doi} from the action’s DOI', () => {
+    expect(fillMailtoTemplate('{doi}', createAction({ DOI: '10.5555/xyz' }))).toBe('10.5555%2Fxyz');
+  });
+
+  it('should replace every occurrence of a placeholder', () => {
+    expect(fillMailtoTemplate('{doi}%20{doi}', createAction())).toBe('10.1234%2Fabc%2010.1234%2Fabc');
+  });
+
+  it('should encode characters in values that would cut the body short', () => {
+    expect(fillMailtoTemplate('{title}', createAction({ title: 'Cats & Dogs #1' })))
+      .toBe('Cats%20%26%20Dogs%20%231');
+  });
+
+  it.each([
+    { placeholder: '{title}', field: 'title', result: '%5BNo%20title%20found%5D' },
+    { placeholder: '{doi}', field: 'DOI', result: '%5BNo%20DOI%20found%5D' },
+    { placeholder: '{author_email_name}', field: 'author_email_name', result: '%5BNo%20author%E2%80%99s%20name%20found%5D' },
+  ])('should use the fallback for $placeholder when its value is missing', ({ placeholder, field, result }) => {
+    expect(fillMailtoTemplate(placeholder, createAction({ [field]: undefined }))).toBe(result);
+  });
+
+  it('should fill any other placeholder that matches a string value', () => {
+    expect(fillMailtoTemplate('{journal}', createAction({ journal: 'Nature' }))).toBe('Nature');
+  });
+
+  it('should fill placeholders for supplements keys', () => {
+    const action = createAction({ 'supplements.host_venue.display_name': 'Zenodo' });
+
+    expect(fillMailtoTemplate('{supplements.host_venue.display_name}', action)).toBe('Zenodo');
+  });
+
+  it('should leave placeholders without a matching value in place', () => {
+    expect(fillMailtoTemplate('{unknown}', createAction())).toBe('{unknown}');
+  });
+
+  it('should leave placeholders for non-string values in place', () => {
+    expect(fillMailtoTemplate('{apc_cost}', createAction({ apc_cost: 1500 }))).toBe('{apc_cost}');
+  });
+
+  it('should replace straight apostrophes in the template with curly ones', () => {
+    expect(fillMailtoTemplate("We'd%20like", createAction())).toBe('We’d%20like');
   });
 });
