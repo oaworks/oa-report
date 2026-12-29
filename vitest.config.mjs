@@ -9,6 +9,8 @@ export default defineConfig({
     // a `// @vitest-environment jsdom` comment at the top of the file
     environment: 'node',
     coverage: {
+      // html is what the Vitest UI's coverage tab displays
+      reporter: ['text', 'html'],
       include: ['src/js/**/*.js'],
       exclude: ['src/js/**/*.test.js'],
     },
