@@ -39,3 +39,25 @@ export function decodeMailtoValue(value, fallback) {
 export function encodeMailtoValue(value, fallback) {
   return encodeURIComponent(decodeMailtoValue(value, fallback));
 }
+
+/**
+ * Fills an org's mailto template with an action's values. Each {key}
+ * placeholder is replaced with the URL-encoded value of action[key].
+ * {email} is left in place, to be filled with the decrypted address when the
+ * draft is opened (see decryptEmail).
+ *
+ * @param {string} template - The URL-encoded mailto template, e.g.
+ *   "{email}?subject=...&body=Dear%20{author_email_name}...".
+ * @param {Object} action - The action's values, keyed by placeholder name.
+ * @returns {string} The filled-in template.
+ */
+export function fillMailtoTemplate(template, action) {
+  let filled = template.replaceAll("\'", "’");
+  filled = filled.replaceAll("{doi}", encodeMailtoValue(action.DOI, "[No DOI found]"));
+  filled = filled.replaceAll("{author_email_name}", encodeMailtoValue(action.author_email_name, "[No author’s name found]"));
+  filled = filled.replaceAll("{title}", encodeMailtoValue(action.title, "[No title found]"));
+  for (const key in action) {
+    if (key !== "email" && typeof action[key] === "string") filled = filled.replaceAll("{" + key + "}", encodeMailtoValue(action[key], ""));
+  }
+  return filled;
+}
