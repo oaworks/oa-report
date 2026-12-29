@@ -21,6 +21,19 @@ Prerequisites:
    - The full list of organisations will be found at `http://localhost:8080/orgs`
 8. Always create a branch off `dev` when you make commits
 
+## Running tests
+
+Unit tests use [Vitest](https://vitest.dev/) and run automatically on pull requests to `dev`, `staging` and `main`.
+
+- `npm test` runs the tests and re-runs them whenever you save a file
+- `npm run test:ui` opens the tests and their code coverage in your web browser
+- `npm run coverage` prints the code coverage in your terminal
+
+When writing tests:
+- Put each test file next to the file it tests, e.g. `mailto.test.js` next to `mailto.js`
+- Add `// @vitest-environment jsdom` as the first line of a test file whose code uses the page, e.g. `document`
+- Use real data from the API wherever possible, such as real titles, author names and DOIs
+
 ## Environments
 
 | | `dev` | `stg` | `main` |

@@ -6,51 +6,76 @@ import { decodeMailtoValue, encodeMailtoValue, fillMailtoTemplate } from './mail
 
 describe('decodeMailtoValue', () => {
   it('should decode HTML entities', () => {
-    expect(decodeMailtoValue('Cats &amp; Dogs', '')).toBe('Cats & Dogs');
+    expect(decodeMailtoValue('The ubiquity of data &amp; communication: A double-edged sword for disparities', ''))
+      .toBe('The ubiquity of data & communication: A double-edged sword for disparities');
   });
 
   it('should strip HTML tags but keep their text', () => {
-    expect(decodeMailtoValue('<i>E. coli</i> growth', '')).toBe('E. coli growth');
+    expect(decodeMailtoValue('A Re‐annotation of the <i>Saccharomyces cerevisiae</i> Genome', ''))
+      .toBe('A Re‐annotation of the Saccharomyces cerevisiae Genome');
+  });
+
+  // Tags are removed without adding a space in their place
+  it('should join words either side of a tag with no spaces around it', () => {
+    expect(decodeMailtoValue('Fine-grained descending control of steering in walking<i>Drosophila</i>', ''))
+      .toBe('Fine-grained descending control of steering in walkingDrosophila');
   });
 
   it('should strip tags that were HTML-encoded', () => {
-    expect(decodeMailtoValue('&lt;i&gt;E. coli&lt;/i&gt; growth', '')).toBe('E. coli growth');
+    expect(decodeMailtoValue('&lt;i&gt;Plasmodium falciparum&lt;/i&gt; parasite prevalence in East Africa: A Review', ''))
+      .toBe('Plasmodium falciparum parasite prevalence in East Africa: A Review');
   });
 
   it('should strip tags revealed by removing other tags', () => {
-    expect(decodeMailtoValue('<<b>i>Title', '')).toBe('Title');
+    expect(decodeMailtoValue('<<i>i>Drosophila</i> courtship song', '')).toBe('Drosophila courtship song');
   });
 
   it('should keep angle brackets that are not tags', () => {
-    expect(decodeMailtoValue('p < 0.05 and q > 1', '')).toBe('p < 0.05 and q > 1');
+    expect(decodeMailtoValue('Respiratory pathogens detected in children aged <5 years hospitalized with severe respiratory illness, South Africa, 2017', ''))
+      .toBe('Respiratory pathogens detected in children aged <5 years hospitalized with severe respiratory illness, South Africa, 2017');
+  });
+
+  it('should keep an HTML-encoded angle bracket that is not a tag', () => {
+    expect(decodeMailtoValue('Flow analysis and sorting of microchromosomes (&lt;3 Mb)', ''))
+      .toBe('Flow analysis and sorting of microchromosomes (<3 Mb)');
   });
 
   it('should collapse whitespace and trim', () => {
-    expect(decodeMailtoValue('  A\n\ttitle   here ', '')).toBe('A title here');
+    expect(decodeMailtoValue('Evaluation of methods for the prediction of membrane spanning\n  regions', ''))
+      .toBe('Evaluation of methods for the prediction of membrane spanning regions');
   });
 
+  // Regression test for #3961: a straight apostrophe cut the email body short
   it('should replace straight apostrophes with curly ones', () => {
-    expect(decodeMailtoValue("O'Brien", '')).toBe('O’Brien');
+    expect(decodeMailtoValue("Opening the door to the full scope of midwifery practice: Midwives' experiences of implementing continuity of care in Ethiopia", ''))
+      .toBe('Opening the door to the full scope of midwifery practice: Midwives’ experiences of implementing continuity of care in Ethiopia');
   });
 
   // Apostrophes are swapped before entities are decoded,
   // so an encoded apostrophe stays straight
   it('should keep an HTML-encoded apostrophe straight', () => {
-    expect(decodeMailtoValue('O&#39;Brien', '')).toBe("O'Brien");
+    expect(decodeMailtoValue('Introduction: Weimar&apos;s Queer Visual Cultures', ''))
+      .toBe("Introduction: Weimar's Queer Visual Cultures");
+  });
+
+  // Entities are decoded once, so a double-encoded one stays encoded
+  it('should decode a double-encoded entity only once', () => {
+    expect(decodeMailtoValue('A genome wide RNAI screen by time lapse microscopy in order to identify mitotic genes &amp;#x2014; computational aspects and challenges', ''))
+      .toBe('A genome wide RNAI screen by time lapse microscopy in order to identify mitotic genes &#x2014; computational aspects and challenges');
   });
 
   // The tag pattern doesn't allow ":" in tag names, so
-  // namespaced tags (e.g. JATS or MathML in Crossref titles) are not stripped
+  // namespaced tags (e.g. MathML in Crossref titles) are not stripped
   it('should not strip namespaced tags', () => {
-    expect(decodeMailtoValue('<jats:italic>E. coli</jats:italic> growth', ''))
-      .toBe('<jats:italic>E. coli</jats:italic> growth');
+    expect(decodeMailtoValue('Dark-sector seeded solution to the strong \n<mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>C</mml:mi><mml:mi>P</mml:mi></mml:math>\n problem', ''))
+      .toBe('Dark-sector seeded solution to the strong <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>C</mml:mi><mml:mi>P</mml:mi></mml:math> problem');
   });
 
   it.each([
     { scenario: 'an empty string', value: '' },
     { scenario: 'null', value: null },
     { scenario: 'undefined', value: undefined },
-    { scenario: 'a number', value: 42 },
+    { scenario: 'a number', value: 2026 },
   ])('should return the fallback for $scenario', ({ value }) => {
     expect(decodeMailtoValue(value, '[No title found]')).toBe('[No title found]');
   });
@@ -67,22 +92,32 @@ describe('encodeMailtoValue', () => {
   // Regression tests for #3180 and #3252: unencoded characters cut the
   // mailto body short
   it.each([
-    { scenario: 'an ampersand', value: 'Cats & Dogs', result: 'Cats%20%26%20Dogs' },
-    { scenario: 'a hash', value: 'Issue #1', result: 'Issue%20%231' },
-    { scenario: 'a question mark', value: 'Why?', result: 'Why%3F' },
-    { scenario: 'a percent sign', value: '100%', result: '100%25' },
-    { scenario: 'an equals sign', value: 'a=b', result: 'a%3Db' },
-    { scenario: 'non-ASCII characters', value: 'Zoë', result: 'Zo%C3%AB' },
-  ])('should encode $scenario', ({ value, result }) => {
-    expect(encodeMailtoValue(value, '')).toBe(result);
+    { scenario: 'an ampersand', value: 'The ubiquity of data &amp; communication: A double-edged sword for disparities', encoded: 'data%20%26%20communication' },
+    { scenario: 'a hash', value: 'Peer Review #2 of "Development, factor structure and application of the Dog Obesity Risk and Appetite (DORA) questionnaire (v0.1)"', encoded: 'Review%20%232%20of%20%22Development' },
+    { scenario: 'a question mark', value: 'Access to care for poor children. Separate and unequal?', encoded: 'unequal%3F' },
+    { scenario: 'a percent sign', value: 'Fine mapping in the MHC region accounts for 18% additional genetic risk for celiac disease', encoded: '18%25%20additional' },
+    { scenario: 'an equals sign', value: 'A genome-wide association study identifies genetic variants associated with hip pain in the UK Biobank cohort (N=221,127)', encoded: '(N%3D221%2C127)' },
+    { scenario: 'a backslash', value: 'Irreversibility across a nonreciprocal ${\\cal PT}$-symmetry-breaking phase transition', encoded: '%24%7B%5Ccal%20PT%7D%24' },
+    { scenario: 'non-ASCII characters', value: 'Eva Pérez-Martín', encoded: 'Eva%20P%C3%A9rez-Mart%C3%ADn' },
+  ])('should encode $scenario', ({ value, encoded }) => {
+    expect(encodeMailtoValue(value, '')).toContain(encoded);
+  });
+
+  it('should encode a whole value', () => {
+    expect(encodeMailtoValue('Access to care for poor children. Separate and unequal?', ''))
+      .toBe('Access%20to%20care%20for%20poor%20children.%20Separate%20and%20unequal%3F');
   });
 
   it('should decode HTML entities before encoding', () => {
-    expect(encodeMailtoValue('Cats &amp; Dogs', '')).toBe('Cats%20%26%20Dogs');
+    const result = encodeMailtoValue('The ubiquity of data &amp; communication: A double-edged sword for disparities', '');
+
+    expect(result).toContain('data%20%26%20communication');
+    expect(result).not.toContain('%26amp%3B');
   });
 
   it('should encode the curly apostrophe that replaces a straight one', () => {
-    expect(encodeMailtoValue("O'Brien", '')).toBe('O%E2%80%99Brien');
+    expect(encodeMailtoValue("Opening the door to the full scope of midwifery practice: Midwives' experiences of implementing continuity of care in Ethiopia", ''))
+      .toContain('Midwives%E2%80%99%20experiences');
   });
 
   it('should encode the fallback when the value is missing', () => {
@@ -92,47 +127,51 @@ describe('encodeMailtoValue', () => {
   // Values are assumed to be plain text, so an
   // already-encoded value is encoded again
   it('should encode an already-encoded value again', () => {
-    expect(encodeMailtoValue('Cats%20%26%20Dogs', '')).toBe('Cats%2520%2526%2520Dogs');
+    expect(encodeMailtoValue('Separate%20and%20unequal%3F', '')).toBe('Separate%2520and%2520unequal%253F');
   });
 });
 
 describe('fillMailtoTemplate', () => {
   const createAction = (overrides) => ({
-    DOI: '10.1234/abc',
-    title: 'A title',
-    author_email_name: 'Jane Doe',
-    email: 'ENCRYPTED_EMAIL',
+    DOI: '10.64898/2026.08.06.743418',
+    title: 'Protective pan-betacoronavirus neutralizing antibodies by vaccination',
+    author_email_name: 'Dr. Wilson',
+    journal: 'bioRxiv (Cold Spring Harbor Laboratory)',
+    email: '9f2c41e7a0b35d86c1e4f7a29b0d3c58e6a1f4b72d9c0e3a',
     ...overrides,
   });
 
   it('should fill a template with the action’s values', () => {
-    const template = '{email}?subject=Ref%3A%20{doi}&body=Dear%20{author_email_name}%2C%20%E2%80%9C{title}%E2%80%9D';
+    const template = 'subject=Gates%20Foundation%20Open%20Access%20compliance%20required%20ref%3A{doi}&body=Dear%20{author_email_name}%2C%0D%0DThank%20you%20for%20posting%20your%20preprint%2C%20%E2%80%9C{title}%E2%80%9D%2C%20on%20{supplements.host_venue.display_name}';
+    const action = createAction({ 'supplements.host_venue.display_name': 'biorxiv' });
 
-    expect(fillMailtoTemplate(template, createAction())).toBe(
-      '{email}?subject=Ref%3A%2010.1234%2Fabc&body=Dear%20Jane%20Doe%2C%20%E2%80%9CA%20title%E2%80%9D'
+    expect(fillMailtoTemplate(template, action)).toBe(
+      'subject=Gates%20Foundation%20Open%20Access%20compliance%20required%20ref%3A10.64898%2F2026.08.06.743418&body=Dear%20Dr.%20Wilson%2C%0D%0DThank%20you%20for%20posting%20your%20preprint%2C%20%E2%80%9CProtective%20pan-betacoronavirus%20neutralizing%20antibodies%20by%20vaccination%E2%80%9D%2C%20on%20biorxiv'
     );
   });
 
   // Regression test for the bug fixed in 12acf2a0: {email} was replaced with
   // the encrypted address before decryptEmail could fill it in
   it('should leave {email} in place for decryptEmail to fill', () => {
-    const result = fillMailtoTemplate('{email}?body=Reply%20to%20{email}', createAction());
+    const template = 'Upload%20instructions%3A%20https%3A%2F%2Fbmgf.oa.support%2Fpmc%3Fdoi%3D{doi}%0A%0AOption%203%3A%20Gates%20Community%20on%20Zenodo%0AWith%20one%20click%2C%20your%20manuscript%20will%20be%20available%20immediately%20through%20Zenodo%2C%20an%20established%20repository%20operated%20by%20CERN.%0A%F0%9F%91%89%20Upload%20to%20Zenodo%3A%20https%3A%2F%2Fbmgf.oa.support%2Fsyp%3Fdoi%3D{doi}%26email%3D{email}';
+    const result = fillMailtoTemplate(template, createAction());
 
-    expect(result).toBe('{email}?body=Reply%20to%20{email}');
-    expect(result).not.toContain('ENCRYPTED_EMAIL');
-  });
-
-  it('should fill {doi} from the action’s DOI', () => {
-    expect(fillMailtoTemplate('{doi}', createAction({ DOI: '10.5555/xyz' }))).toBe('10.5555%2Fxyz');
+    expect(result).toContain('%26email%3D{email}');
+    expect(result).not.toContain('9f2c41e7a0b35d86c1e4f7a29b0d3c58e6a1f4b72d9c0e3a');
   });
 
   it('should replace every occurrence of a placeholder', () => {
-    expect(fillMailtoTemplate('{doi}%20{doi}', createAction())).toBe('10.1234%2Fabc%2010.1234%2Fabc');
+    const template = 'Upload%20instructions%3A%20https%3A%2F%2Fbmgf.oa.support%2Fpmc%3Fdoi%3D{doi}%0A%0AOption%203%3A%20Gates%20Community%20on%20Zenodo%0AWith%20one%20click%2C%20your%20manuscript%20will%20be%20available%20immediately%20through%20Zenodo%2C%20an%20established%20repository%20operated%20by%20CERN.%0A%F0%9F%91%89%20Upload%20to%20Zenodo%3A%20https%3A%2F%2Fbmgf.oa.support%2Fsyp%3Fdoi%3D{doi}%26email%3D{email}';
+    const result = fillMailtoTemplate(template, createAction());
+
+    expect(result).not.toContain('{doi}');
+    expect(result.split('10.64898%2F2026.08.06.743418')).toHaveLength(3);
   });
 
   it('should encode characters in values that would cut the body short', () => {
-    expect(fillMailtoTemplate('{title}', createAction({ title: 'Cats & Dogs #1' })))
-      .toBe('Cats%20%26%20Dogs%20%231');
+    const action = createAction({ title: 'Fine mapping in the MHC region accounts for 18% additional genetic risk for celiac disease' });
+
+    expect(fillMailtoTemplate('%E2%80%9C{title}%E2%80%9D', action)).toContain('18%25%20additional');
   });
 
   it.each([
@@ -144,24 +183,28 @@ describe('fillMailtoTemplate', () => {
   });
 
   it('should fill any other placeholder that matches a string value', () => {
-    expect(fillMailtoTemplate('{journal}', createAction({ journal: 'Nature' }))).toBe('Nature');
+    expect(fillMailtoTemplate('following%20article%3A%0D%0A{title}%0D%0A{journal}%0D%0A{doi}', createAction())).toBe(
+      'following%20article%3A%0D%0AProtective%20pan-betacoronavirus%20neutralizing%20antibodies%20by%20vaccination%0D%0AbioRxiv%20(Cold%20Spring%20Harbor%20Laboratory)%0D%0A10.64898%2F2026.08.06.743418'
+    );
   });
 
   it('should fill placeholders for supplements keys', () => {
-    const action = createAction({ 'supplements.host_venue.display_name': 'Zenodo' });
+    const action = createAction({ 'supplements.host_venue.display_name': 'biorxiv' });
 
-    expect(fillMailtoTemplate('{supplements.host_venue.display_name}', action)).toBe('Zenodo');
+    expect(fillMailtoTemplate('%20on%20{supplements.host_venue.display_name}', action)).toBe('%20on%20biorxiv');
   });
 
   it('should leave placeholders without a matching value in place', () => {
-    expect(fillMailtoTemplate('{unknown}', createAction())).toBe('{unknown}');
+    expect(fillMailtoTemplate('https%3A%2F%2FShareYourPaper.org%2F{doi}%3Femail%3D{author_email}', createAction()))
+      .toBe('https%3A%2F%2FShareYourPaper.org%2F10.64898%2F2026.08.06.743418%3Femail%3D{author_email}');
   });
 
   it('should leave placeholders for non-string values in place', () => {
-    expect(fillMailtoTemplate('{apc_cost}', createAction({ apc_cost: 1500 }))).toBe('{apc_cost}');
+    expect(fillMailtoTemplate('{apc_cost}', createAction({ apc_cost: 1750 }))).toBe('{apc_cost}');
   });
 
   it('should replace straight apostrophes in the template with curly ones', () => {
-    expect(fillMailtoTemplate("We'd%20like", createAction())).toBe('We’d%20like');
+    expect(fillMailtoTemplate("article%2C%20'{title}'%20open%20access", createAction()))
+      .toBe('article%2C%20’Protective%20pan-betacoronavirus%20neutralizing%20antibodies%20by%20vaccination’%20open%20access');
   });
 });
