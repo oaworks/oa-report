@@ -6,7 +6,7 @@
 import DOMPurify from 'dompurify';
 import { WORKS_REPORT_BG_API_BASE_URL, USER_LOCALE, EXPLORE_FILTERS_LABELS, LICENSE_CODES } from './constants.js';
 import { createPopover } from './tooltip-manager.js';
-import { makeDateReadable, formatDateToISO } from './shared/dates.js';
+import { makeDateReadable, formatDateToISO, changeDays } from './shared/dates.js';
 
 /** ORCID → author display name; populated by explore.js whenever the Authors table renders. */
 export const orcidDisplayNames = new Map();
@@ -136,20 +136,6 @@ export function replaceText(className, parameter, { allowHTML = false } = {}) {
 // Date helpers
 // =================================================
 
-
-/**
- * Adjusts the provided date by a specified number of days.
- * It can handle both positive and negative values for the `days` parameter.
- * 
- * @param {number} days - The number of days to add to the date (negative values will subtract days).
- * @param {Date} date - The initial date to be adjusted.
- * @returns {Date} The new Date object adjusted by the specified number of days.
- */
-export function changeDays(days, date) {
-  const adjustedDate = new Date(date);
-  adjustedDate.setDate(adjustedDate.getDate() + days);
-  return adjustedDate;
-}
 
 /**
  * Formats a number into a human-readable string or a currency format using the user’s locale.

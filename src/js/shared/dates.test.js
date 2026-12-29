@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import { makeDateReadable, formatDateToISO } from './dates.js';
+import { makeDateReadable, formatDateToISO, changeDays } from './dates.js';
 
 // USER_LOCALE comes from the browser's languages, so fix it to make the output predictable
 vi.mock('../constants/formatting.js', async (importOriginal) => ({
@@ -63,5 +63,33 @@ describe('formatDateToISO', () => {
 
   it('should throw for an invalid date', () => {
     expect(() => formatDateToISO(new Date('N/A'))).toThrow(RangeError);
+  });
+});
+
+describe('changeDays', () => {
+  it.each([
+    { scenario: 'move the start of a date range back a day', days: -1, date: Date.UTC(2018, 0, 1), result: '2017-12-31T00:00:00.000Z' },
+    { scenario: 'move the end of a date range forward a day', days: 1, date: Date.UTC(2018, 11, 31), result: '2019-01-01T00:00:00.000Z' },
+    { scenario: 'move the all-time start date back a day', days: -1, date: Date.UTC(1980, 0, 1), result: '1979-12-31T00:00:00.000Z' },
+  ])('should $scenario', ({ days, date, result }) => {
+    expect(changeDays(days, new Date(date)).toISOString()).toBe(result);
+  });
+
+  it('should not change the date it is given', () => {
+    const date = new Date(Date.UTC(2018, 11, 31));
+    changeDays(1, date);
+
+    expect(date.toISOString()).toBe('2018-12-31T00:00:00.000Z');
+  });
+
+  // Days are added in local time, so on the day clocks go forward
+  // (8 March 2026 in the US) a day is only 23 hours long
+  it('should stay on the same date when adding a day as clocks go forward', () => {
+    expect(changeDays(1, new Date(Date.UTC(2026, 2, 8))).toISOString()).toBe('2026-03-08T23:00:00.000Z');
+  });
+
+  // On the day clocks go back (1 November 2026 in the US) a day is 25 hours long
+  it('should add 25 hours when adding a day as clocks go back', () => {
+    expect(changeDays(1, new Date(Date.UTC(2026, 10, 1))).toISOString()).toBe('2026-11-02T01:00:00.000Z');
   });
 });
