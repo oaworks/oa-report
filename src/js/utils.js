@@ -4,8 +4,9 @@
 // ========================
 
 import DOMPurify from 'dompurify';
-import { WORKS_REPORT_BG_API_BASE_URL, READABLE_DATE_OPTIONS, USER_LOCALE, EXPLORE_FILTERS_LABELS, LICENSE_CODES } from './constants.js';
+import { WORKS_REPORT_BG_API_BASE_URL, USER_LOCALE, EXPLORE_FILTERS_LABELS, LICENSE_CODES } from './constants.js';
 import { createPopover } from './tooltip-manager.js';
+import { makeDateReadable, formatDateToISO, changeDays } from './shared/dates.js';
 
 /** ORCID → author display name; populated by explore.js whenever the Authors table renders. */
 export const orcidDisplayNames = new Map();
@@ -131,55 +132,10 @@ export function replaceText(className, parameter, { allowHTML = false } = {}) {
   });
 }
 
-/**
- * Normalises ES field IDs to the human-friendly keys used for labels.
- * - strips "supplements." prefix
- * - removes any org suffix after "__"
- * - removes trailing "_pct"
- * @param {string} id
- * @returns {string}
- */
-export function normaliseFieldId(id) {
-  if (!id) return '';
-  return String(id)
-    .replace(/^supplements\./, '')
-    .replace(/__.*/, '')
-    .replace(/_pct$/, '');
-}
-
 // =================================================
 // Date helpers
 // =================================================
 
-
-/**
- * Format a date object into a human-readable string using the user’s locale,
- * explicitly formatted as UTC to ensure consistency across different time zones.
- * By formatting dates like this, we avoid pitfalls of local timezone adjustments,
- * ensuring that the date displayed is the same date as intended,
- * regardless of the user’s local time zone settings.
- *
- * @param {Date} date - The date object to format.
- * @returns {string} The localised and UTC-formatted date string.
- */
-export function makeDateReadable(date) {
-  const optionsWithUTC = { ...READABLE_DATE_OPTIONS, timeZone: 'UTC' };
-  return date.toLocaleDateString(USER_LOCALE, optionsWithUTC);
-}
-
-/**
- * Adjusts the provided date by a specified number of days.
- * It can handle both positive and negative values for the `days` parameter.
- * 
- * @param {number} days - The number of days to add to the date (negative values will subtract days).
- * @param {Date} date - The initial date to be adjusted.
- * @returns {Date} The new Date object adjusted by the specified number of days.
- */
-export function changeDays(days, date) {
-  const adjustedDate = new Date(date);
-  adjustedDate.setDate(adjustedDate.getDate() + days);
-  return adjustedDate;
-}
 
 /**
  * Formats a number into a human-readable string or a currency format using the user’s locale.
@@ -223,18 +179,6 @@ export function makeTabCountReadable(number) {
     : Math.floor(safeNumber / 500) / 2;
 
   return `${Number.isInteger(thousands) ? thousands : thousands.toFixed(1)}K+`;
-}
-
-/**
- * Formats a Date object into an ISO 8601-formatted string representing the date portion only
- * The time portion is removed by splitting the ISO string at 'T' and taking the first part, 
- * which corresponds to the date. This format is often used in querying ElasticSearch.
- *
- * @param {Date} date - The date to format into an ISO 8601 date string.
- * @returns {string} The ISO 8601 formatted date string.
- */
-export function formatDateToISO(date) {
-  return date.toISOString().split('T')[0];
 }
 
 /**
@@ -505,36 +449,6 @@ export function reorderTermRecords(records, includes) {
 }
 
 /**
- * Reorders the keys of each record in an array based on a specified order.
- * 
- * @param {Array<Object>} records - The array of records to reorder.
- * @param {string} includes - Comma-separated string of keys in the desired order.
- * @returns {Array<Object>} The reordered array of records.
- */
-export function reorderArticleRecords(records, includes) {
-  const keysOrder = includes.split(',');
-
-  return records.map(record => {
-    const reorderedRecord = {};
-
-    keysOrder.forEach(key => {
-      let value = getNestedPropertyValue(record, key);
-
-      // Handle arrays and nested properties
-      if (Array.isArray(value)) {
-        value = value.filter(item => item !== null); // Remove null items
-        if (value.length === 0) {
-          value = 'null'; // Set to null if array is empty
-        }
-      }
-      reorderedRecord[key] = value;
-    });
-
-    return reorderedRecord;
-  });
-}
-
-/**
  * Formats records for display, either as raw data or prettified with only percentages for pretty mode.
  * Ensures 'key' and 'doc_count' are properly labeled and included.
  * Applies numeric formatting for fields starting with 'total_', 'median_', or 'mean_' and
@@ -598,40 +512,6 @@ export function prettifyRecords(records, pretty = true) {
 
     return formattedRecord;
   });
-}
-
-
-/**
- * Safely retrieves a nested property value from an object.
- * 
- * @param {Object} obj - The object to retrieve the property from.
- * @param {string} path - Path to the property in dot notation.
- * @returns {*} The value of the property, or null if not found.
- */
-function getNestedPropertyValue(obj, path) {
-  return path.split('.').reduce((currentObj, key) => {
-    if (currentObj === null) {
-      return null;
-    }
-
-    // Check if the current object is an array and the key is numeric (array index)
-    if (Array.isArray(currentObj)) {
-      // Map over the array and return the value of the nested property for each item
-      return currentObj.map(item => {
-        if (typeof item === 'object' && item !== null && key in item) {
-          return item[key];
-        } else {
-          // If the item is an array or doesn't have the key, try to go deeper recursively
-          // or return null if not possible
-          return typeof item === 'object' ? getNestedPropertyValue(item, key) : null;
-        }
-      });
-    } else if (typeof currentObj === 'object' && key in currentObj) {
-      return currentObj[key];
-    }
-
-    return null;
-  }, obj);
 }
 
 /**
@@ -1397,34 +1277,6 @@ export function escapeHtmlEntities(value, { escapeTags = true } = {}) {
   }
 
   return escaped;
-}
-
-/**
- * Escapes a value for safe use inside a quoted query string.
- *
- * @param {string|number} value
- * @returns {string}
- */
-export function escapeQueryValue(value) {
-  const stringValue = String(value ?? "");
-
-  return stringValue
-    .replace(/\\/g, '\\\\')
-    .replace(/"/g, '\\"');
-}
-
-/**
- * Converts escaped quoted-query text back into its literal value.
- *
- * @param {string|number} value
- * @returns {string}
- */
-export function unescapeQueryValue(value) {
-  const stringValue = String(value ?? "");
-
-  return stringValue
-    .replace(/\\"/g, '"')
-    .replace(/\\\\/g, '\\');
 }
 
 /**

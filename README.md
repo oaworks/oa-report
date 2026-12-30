@@ -21,10 +21,23 @@ Prerequisites:
    - The full list of organisations will be found at `http://localhost:8080/orgs`
 8. Always create a branch off `dev` when you make commits
 
+## Running tests
+
+Unit tests use [Vitest](https://vitest.dev/) and run automatically on pull requests to `dev`, `staging` and `main`.
+
+- `npm test` runs the tests and re-runs them whenever you save a file
+- `npm run test:ui` opens the tests and their code coverage in your web browser
+- `npm run coverage` prints the code coverage in your terminal
+
+When writing tests:
+- Put each test file next to the file it tests, e.g. `mailto.test.js` next to `mailto.js`
+- Add `// @vitest-environment jsdom` as the first line of a test file whose code uses the page, e.g. `document`
+- Use real data from the API wherever possible, such as real titles, author names and DOIs
+
 ## Environments
 
 | | `dev` | `stg` | `main` |
 |---|---|---|---|
 | Site | [https://dev.oa.report](https://dev.oa.report) | [https://stg.oa.report](https://stg.oa.report) | [https://oa.report](https://oa.report) |
 | API | `api.oaworks.dev` | `api.oa.works` | `api.oa.works` |
-| Codespaces | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=dev&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdev%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=staging&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fstaging%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=main&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%main%2Fdevcontainer.json&geo=EuropeWest) |
+| Codespaces | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=dev&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fdev%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=staging&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fstaging%2Fdevcontainer.json&geo=EuropeWest) | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?ref=main&repo=360205065&skip_quickstart=true&machine=basicLinux32gb&devcontainer_path=.devcontainer%2Fmain%2Fdevcontainer.json&geo=EuropeWest) |

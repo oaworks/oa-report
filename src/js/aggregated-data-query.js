@@ -4,7 +4,7 @@
 // for Explore views
 // =================================================
 
-import { unescapeQueryValue } from "./utils.js";
+import { unescapeQueryValue } from "./shared/query.js";
 
 // =================================================
 // Helpers

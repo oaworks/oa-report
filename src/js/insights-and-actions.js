@@ -9,7 +9,8 @@
 // Imports
 // =================================================
 
-import { dateRange, startYear, endYear, getReviewLagWindow, displayNone, changeOpacity, makeNumberReadable, makeTabCountReadable, makeDateReadable, displayErrorHeader, showUnavailableCard, resetBarChart, setDenominatorBasisLabel, setBarChart, buildEncodedQueryWithUrlFilter, fetchJson, fetchText, fetchPostData, decodeAndReplaceUrlEncodedChars, getDecodedUrlQuery, andQueryStrings, copyToClipboard, escapeHtmlEntities, resolveLicenseDisplay, resolveBooleanStatusDisplay } from './utils.js';
+import { dateRange, startYear, endYear, getReviewLagWindow, displayNone, changeOpacity, makeNumberReadable, makeTabCountReadable, displayErrorHeader, showUnavailableCard, resetBarChart, setDenominatorBasisLabel, setBarChart, buildEncodedQueryWithUrlFilter, fetchJson, fetchText, fetchPostData, decodeAndReplaceUrlEncodedChars, getDecodedUrlQuery, andQueryStrings, copyToClipboard, escapeHtmlEntities, resolveLicenseDisplay, resolveBooleanStatusDisplay } from './utils.js';
+import { makeDateReadable } from './shared/dates.js';
 import { ORGS_REPORT_API_BASE_URL, QUERY_BASE, COUNT_QUERY_BASE, CSV_EXPORT_BASE, ARTICLE_EMAIL_BASE, INSIGHTS_CARDS, INSIGHT_EXPLORE_MAPPINGS, ACTION_LABELS, ACTION_ORDER, ACTION_TABLE_CONFIGS, DEFAULT_ACTION_EMPTY_STATE_MESSAGE, DEFAULT_NO_AUTHOR_FILTERED_MESSAGE, DEFAULT_MULTIPLE_AUTHORS_FILTERED_MESSAGE, SEGMENTED_PILL_CLASSES, TAB_COUNT_BADGE_CLASSES, resolveFieldDefinition } from './constants.js';
 import { initAuth, onAuthChange, applyAuthVisibility } from './auth.js';
 import { initActionTabs, formatDoiEpmcListForClipboard, getAuthorFilterCount } from './actions.js';
@@ -17,6 +18,7 @@ import { createPopover } from './tooltip-manager.js';
 import { buildTooltipContent, buildFieldDefinitionTooltipContent, injectOrgFields } from './tooltip-content.js';
 import { getInsightsAggregationQuery, formatAggregationBucket } from './aggregated-data-query.js';
 import { startLoading, stopLoading } from './components.js';
+import { fillMailtoTemplate } from './actions/mailto.js';
 
 // Cache identical count queries so we only hit the API once per unique URL
 const countQueryCache = new Map();
@@ -749,34 +751,8 @@ export function initInsightsAndActions(org) {
                     if ("mailto" in action) {
                       var mailto = orgData.hits.hits[0]._source.strategy[strategy].mailto;
 
-                      const decodeMailtoValue = function(value, fallback) {
-                        const resolvedValue = typeof value === "string" && value.length > 0 ? value : fallback;
-                        const textarea = document.createElement("textarea");
-                        textarea.innerHTML = resolvedValue.replaceAll("\'", "’");
-                        let plainText = textarea.value;
-                        let previousText;
-                        do {
-                          previousText = plainText;
-                          plainText = plainText.replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(\s[^>]*)?\/?>/g, "");
-                        } while (plainText !== previousText);
-                        return plainText
-                          .replace(/\s+/g, " ")
-                          .trim();
-                      };
-
-                      // Templates are already URL-encoded, so encode values too (e.g. & or # in a title would cut the body short)
-                      const encodeMailtoValue = (value, fallback) => encodeURIComponent(decodeMailtoValue(value, fallback));
-
-                      var newMailto = mailto.replaceAll("\'", "’");
-                      newMailto = newMailto.replaceAll("{doi}", encodeMailtoValue(action.DOI, "[No DOI found]"));
-                      newMailto = newMailto.replaceAll("{author_email_name}", encodeMailtoValue(action.author_email_name, "[No author’s name found]"));
-                      newMailto = newMailto.replaceAll("{title}", encodeMailtoValue(action.title, "[No title found]"));
-                      for (var actionKey in action) {
-                        if (actionKey !== "email" && typeof action[actionKey] === "string") newMailto = newMailto.replaceAll("{" + actionKey + "}", encodeMailtoValue(action[actionKey], ""));
-                      }
-
                       // And add it to the action array
-                      action["mailto"] = escapeHtmlEntities(encodeURI(newMailto));
+                      action["mailto"] = escapeHtmlEntities(encodeURI(fillMailtoTemplate(mailto, action)));
                       action["draft_aria_label"] = escapeHtmlEntities(
                         `Open draft for ${action.author_email_name || "unknown author"}, article: ${action.title || action.DOI || "unknown article"}`
                       );
